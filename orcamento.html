@@ -15,10 +15,15 @@
     
     <link rel="stylesheet" href="css/icones.css" />
 
-    <!-- Tailwind CSS (a mesma versão que o professor usa) -->
+    
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
-    
+    <!-- Dados do orçamento e da recomendação -->
+    <script src="js/dados.js" defer></script>
+
+    <!-- Validação e cálculo do formulário do orçamento -->
+    <script src="js/orcamento.js" defer></script>
+
     <script src="js/menu.js" defer></script>
 
     
@@ -97,7 +102,9 @@
             </li>
           </ul>
         </nav>
+
       </div>
+
     </header>
 
     <main>
@@ -398,9 +405,33 @@
                 type="submit"
                 class="mx-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-600 px-8 py-3.5 font-semibold text-white shadow-md hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 sm:w-auto"
               >
-                Calcular orçamento <span aria-hidden="true">→</span>
+                Calcular orçamento <span aria-hidden="true"></span>
               </button>
             </form>
+            
+            <!-- resultado do orçamento  -->
+            <div
+              id="resultado-orcamento"
+              hidden
+              tabindex="-1"
+              aria-live="polite"
+              class="mt-8 rounded-2xl border border-sky-100 bg-sky-50 p-6 focus:outline-none sm:p-8"
+            >
+              <h3 class="text-lg font-extrabold text-sky-950 sm:text-xl">O seu orçamento estimado</h3>
+
+              <!-- Linhas com cada parte do cálculo -->
+              <dl id="resultado-linhas" class="mt-4 divide-y divide-sky-100 text-sm"></dl>
+
+              <!-- Total -->
+              <div class="mt-4 flex items-baseline justify-between gap-4 border-t-2 border-sky-200 pt-4">
+                <span class="font-bold text-sky-950">Total estimado</span>
+                <span id="resultado-total" class="text-3xl font-extrabold text-orange-600"></span>
+              </div>
+
+              <p class="mt-3 text-xs text-slate-500">
+                *Valor indicativo, que pode variar consoante os detalhes da sua mudança.
+              </p>
+            </div>
           </div>
 
           
