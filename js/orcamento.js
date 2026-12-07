@@ -222,3 +222,20 @@ formOrcamento.addEventListener('change', (evento) => {
 
 // atualização do resumo dinâmico
 formOrcamento.addEventListener('change', atualizarResumo);
+
+/* tipo de serviço vindo do endereço */
+
+function preencherTipoDoEndereco() {
+  const parametros = new URLSearchParams(location.search);
+  const tipo = parametros.get('tipo');
+
+  // Só aceita os tipos que existem no dados.js (ignora valores inventados no endereço)
+  if (!tipo || !tiposServico[tipo]) return;
+
+  const opcao = formOrcamento.querySelector(`input[name="tipo"][value="${tipo}"]`);
+  if (opcao) {
+    opcao.checked = true;
+  }
+}
+
+preencherTipoDoEndereco();
