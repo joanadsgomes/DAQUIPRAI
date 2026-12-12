@@ -1,5 +1,148 @@
 <?php
-$paginaAtual = 'orcamento';
+
+$paginaAtual = 'orcamento'; 
+
+date_default_timezone_set('Europe/Lisbon'); 
+session_start();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $erros = [];
+
+    // --- 1. Ler os dados (trim tira os espaços das pontas) ---
+    $nome          = trim($_POST['nome'] ?? '');
+    $email         = trim($_POST['email'] ?? '');
+    $telefone      = str_replace(' ', '', $_POST['telefone'] ?? '');
+    $data          = $_POST['data'] ?? '';
+    $observacoes   = trim($_POST['observacoes'] ?? '');
+    $origem        = trim($_POST['origem'] ?? '');
+    $destino       = trim($_POST['destino'] ?? '');
+    $distancia     = filter_var($_POST['distancia_km'] ?? '', FILTER_VALIDATE_INT,
+                                ['options' => ['min_range' => 1, 'max_range' => 2000]]);
+    $codigoTipo    = $_POST['tipo'] ?? '';
+    $codigoVeiculo = $_POST['veiculo'] ?? '';
+    $codigosExtras = $_POST['extras'] ?? []; // vem como lista, porque o campo se chama extras[]
+
+    if (!is_array($codigosExtras)) {
+        $codigosExtras = [];
+    }
+
+    // --- Validar (as mesmas regras do js/pedido.js) ---
+    if (mb_strlen($nome) < 2 || mb_strlen($nome) > 100) {
+        $erros[] = 'Indique o nome (entre 2 e 100 caracteres).';
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erros[] = 'Indique um email válido.';
+    }
+    if (!preg_match('/^[29]\d{8}$/', $telefone)) {
+        $erros[] = 'Indique um número de telefone português com 9 dígitos.';
+    }
+    $dataLida = DateTime::createFromFormat('Y-m-d', $data);
+    if ($dataLida === false || $dataLida->format('Y-m-d') !== $data || $data < date('Y-m-d')) {
+        $erros[] = 'Indique uma data pretendida a partir de hoje.';
+    }
+    if (mb_strlen($observacoes) > 500) {
+        $erros[] = 'As observações têm no máximo 500 caracteres.';
+    }
+    if ($origem === '' || $destino === '' || mb_strlen($origem) > 40 || mb_strlen($destino) > 40 || $distancia === false) {
+        $erros[] = 'Calcule o orçamento (origem e destino) antes de enviar o pedido.';
+    }
+
+    // --- Procurar os preços, calcular e gravar ---
+    if (count($erros) === 0) {
+        try {
+            require __DIR__ . '/bd/ligacao.php';
+
+            // Tipo de serviço e veículo: procurados pelo código ('residencial', 'camiao', ...)
+            $consulta = $bd->prepare('SELECT id, preco_base FROM tipos_servico WHERE codigo = :codigo');
+            $consulta->execute(['codigo' => $codigoTipo]);
+            $tipo = $consulta->fetch(); // false se não existir
+
+            $consulta = $bd->prepare('SELECT id, preco_fixo, preco_km FROM veiculos WHERE codigo = :codigo');
+            $consulta->execute(['codigo' => $codigoVeiculo]);
+            $veiculo = $consulta->fetch();
+
+            // Extras: a chave do array é o id, assim o mesmo extra não entra duas vezes
+            $extrasEscolhidos = [];
+            $consulta = $bd->prepare('SELECT id, preco FROM extras WHERE codigo = :codigo');
+            foreach ($codigosExtras as $codigoExtra) {
+                $consulta->execute(['codigo' => $codigoExtra]);
+                $extra = $consulta->fetch();
+                if ($extra !== false) {
+                    $extrasEscolhidos[$extra['id']] = $extra;
+                }
+            }
+
+            if ($tipo === false || $veiculo === false || count($extrasEscolhidos) !== count(array_unique($codigosExtras))) {
+                $erros[] = 'O tipo de serviço, o veículo ou os serviços adicionais não são válidos.';
+            } else {
+                // 3. Valor com os preços da base (a mesma fórmula do js/orcamento.js)
+                $valor = $tipo['preco_base'] + $veiculo['preco_fixo'] + $distancia * $veiculo['preco_km'];
+                foreach ($extrasEscolhidos as $extra) {
+                    $valor += $extra['preco'];
+                }
+                $valor = round($valor);
+
+                //Gravar o pedido e os extras numa transação
+                $bd->beginTransaction();
+
+                $consulta = $bd->prepare(
+                    'INSERT INTO pedidos (nome, email, telefone, origem, destino, distancia_km,
+                                          tipo_servico_id, veiculo_id, data_pretendida, observacoes, valor_estimado)
+                     VALUES (:nome, :email, :telefone, :origem, :destino, :distancia,
+                             :tipo, :veiculo, :data, :observacoes, :valor)'
+                );
+                $consulta->execute([
+                    'nome'        => $nome,
+                    'email'       => $email,
+                    'telefone'    => $telefone,
+                    'origem'      => $origem,
+                    'destino'     => $destino,
+                    'distancia'   => $distancia,
+                    'tipo'        => $tipo['id'],
+                    'veiculo'     => $veiculo['id'],
+                    'data'        => $data,
+                    'observacoes' => $observacoes === '' ? null : $observacoes, // vazio → NULL na base
+                    'valor'       => $valor,
+                ]);
+                $idPedido = (int) $bd->lastInsertId(); // o id que a base deu ao pedido novo
+
+                $consulta = $bd->prepare('INSERT INTO pedido_extras (pedido_id, extra_id) VALUES (:pedido, :extra)');
+                foreach ($extrasEscolhidos as $idExtra => $extra) {
+                    $consulta->execute(['pedido' => $idPedido, 'extra' => $idExtra]);
+                }
+
+                $bd->commit();
+
+                // Mensagem para mostrar uma vez, depois do redirecionamento
+                $_SESSION['pedido_enviado'] = [
+                    'id'    => $idPedido,
+                    'nome'  => $nome,
+                    'email' => $email,
+                    'valor' => $valor,
+                ];
+            }
+        } catch (RuntimeException $e) {
+            // Apagar a base de dados se não existir, ou se não tiver sido criada corretamente
+            if (isset($bd) && $bd->inTransaction()) {
+                $bd->rollBack(); // desfaz o que já tinha sido gravado
+            }
+            $erros[] = 'Não foi possível gravar o pedido. Tente novamente mais tarde.';
+        }
+    }
+
+    if (count($erros) > 0) {
+        $_SESSION['pedido_erros'] = $erros;
+    }
+
+   
+    header('Location: orcamento.php#mensagem-pedido');
+    exit;
+}
+
+// mensagens deixadas pelo POST 
+$pedidoEnviado = $_SESSION['pedido_enviado'] ?? null;
+$pedidoErros   = $_SESSION['pedido_erros'] ?? [];
+unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 ?>
 <!doctype html>
 <html lang="pt-PT">
@@ -21,10 +164,10 @@ $paginaAtual = 'orcamento';
     
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
-    <!-- Dados do orçamento e da recomendação -->
+    
     <script src="js/dados.js" defer></script>
 
-    <!-- Validação e cálculo do formulário do orçamento -->
+    
     <script src="js/orcamento.js" defer></script>
 
         
@@ -131,6 +274,29 @@ $paginaAtual = 'orcamento';
       <section aria-labelledby="t-separadores" class="px-4 pb-12 sm:px-8 lg:px-16">
         
         <h2 id="t-separadores" class="sr-only">Orçamento e recomendação</h2>
+
+        <!-- Mensagem depois de enviar o pedido -->
+        <?php if ($pedidoEnviado !== null): ?>
+          <div id="mensagem-pedido" role="status" class="mx-auto mt-8 max-w-6xl rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-emerald-900">
+            <p class="font-semibold">Pedido de orçamento n.º <?= $pedidoEnviado['id'] ?> enviado.</p>
+            <p class="mt-1 text-sm">
+              Obrigado, <?= htmlspecialchars($pedidoEnviado['nome']) ?>. Valor estimado:
+              <?= number_format($pedidoEnviado['valor'], 2, ',', ' ') ?> €.
+              Vamos contactá-lo em breve através de <?= htmlspecialchars($pedidoEnviado['email']) ?>.
+            </p>
+          </div>
+        <?php endif; ?>
+
+        <?php if (count($pedidoErros) > 0): ?>
+          <div id="mensagem-pedido" role="alert" class="mx-auto mt-8 max-w-6xl rounded-2xl border border-red-300 bg-red-50 p-5 text-red-900">
+            <p class="font-semibold">O pedido não foi enviado.</p>
+            <ul class="mt-1 list-disc pl-5 text-sm">
+              <?php foreach ($pedidoErros as $erro): ?>
+                <li><?= htmlspecialchars($erro) ?></li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
+        <?php endif; ?>
 
         <div class="mx-auto mt-8 max-w-6xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg sm:mt-12">
           
@@ -386,7 +552,7 @@ $paginaAtual = 'orcamento';
                   Deixe os seus contactos e a nossa equipa entra em contacto consigo para confirmar os detalhes.
                 </p>
 
-                <form id="form-pedido" action="#" novalidate class="mt-5 grid gap-5 sm:grid-cols-2">
+                <form id="form-pedido" action="orcamento.php" method="post" novalidate class="mt-5 grid gap-5 sm:grid-cols-2">
                   <!-- Nome -->
                   <div class="flex flex-col gap-1 sm:col-span-2">
                     <label for="pedido-nome" class="text-sm font-semibold text-sky-950">
@@ -486,7 +652,7 @@ $paginaAtual = 'orcamento';
                 </form>
               </div>
 
-              <!-- mensagem de confirmação  -->
+                    
               <div
                 id="confirmacao-pedido"
                 hidden
@@ -680,7 +846,7 @@ $paginaAtual = 'orcamento';
           <span aria-hidden="true" class="hidden h-12 w-px bg-white/30 md:block"></span>
 
           <a
-            href="contactos.html"
+            href="contactos.php"
             class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border-2 border-white px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-sky-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-sky-950 md:w-auto"
           >
             Contacte-nos <span aria-hidden="true">→</span>

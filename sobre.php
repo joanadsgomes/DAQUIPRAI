@@ -8,20 +8,20 @@ $paginaAtual = 'sobre';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sobre nós · DAQUI PRAÍ</title>
 
-    <!-- Fonte do site (Google Fonts) -->
+  
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     />
 
-    <!-- Ícones do site (o footer usa-os) -->
+ 
     <link rel="stylesheet" href="css/icones.css" />
 
-    <!-- Tailwind CSS (a mesma versão que as outras páginas e o professor) -->
+    
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
-    <!-- Comportamento do menu no telemóvel -->
+
     <script src="js/menu.js" defer></script>
   </head>
 <body class="bg-white font-['Inter',sans-serif] text-sky-950 leading-relaxed antialiased">

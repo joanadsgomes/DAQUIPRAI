@@ -73,7 +73,7 @@ $paginaAtual = 'inicio';
         </p>
 
         <a
-          href="servicos.html"
+          href="servicos.php"
           class="mt-7 inline-flex items-center justify-center rounded-2xl bg-orange-600 px-7 py-3 font-semibold text-white shadow-md transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           Ver serviços 
@@ -197,7 +197,7 @@ $paginaAtual = 'inicio';
         </p>
 
         <a
-          href="servicos.html"
+          href="servicos.php"
           class="mt-5 inline-flex rounded-full border-2 border-orange-600 px-4 py-2 text-sm font-semibold text-orange-700 transition hover:bg-orange-600 hover:text-white"
         >
           Conheça os serviços →
@@ -361,7 +361,7 @@ $paginaAtual = 'inicio';
 
           <a
             id="pedir-servico"
-            href="orcamento.html"
+            href="orcamento.php"
             class="mt-4 hidden font-semibold text-orange-700 underline"
           >
             Pedir orçamento →
@@ -373,7 +373,7 @@ $paginaAtual = 'inicio';
               Experimente o nosso sistema de recomendação.
             </p>
             <a
-              href="orcamento.html#recomendacao"
+              href="orcamento.php#recomendacao"
               class="font-semibold text-orange-700 underline"
             >
               Descobrir recomendação →
@@ -582,7 +582,7 @@ $paginaAtual = 'inicio';
         </p>
 
         <a
-          href="orcamento.html"
+          href="orcamento.php"
           class="mt-6 inline-flex rounded-2xl bg-orange-600 px-6 py-3 font-semibold text-white transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           Pedir orçamento →

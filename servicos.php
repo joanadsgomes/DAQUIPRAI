@@ -94,7 +94,7 @@ $paginaAtual = 'servicos';
                 A sua casa, em boas mãos. Mudanças seguras e eficientes.
               </p>
               <a
-                href="orcamento.html?tipo=residencial"
+                href="orcamento.php?tipo=residencial"
                 class="mt-auto inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
               >
                 Pedir Orçamento<span class="sr-only"> para mudanças residenciais</span>
@@ -119,7 +119,7 @@ $paginaAtual = 'servicos';
                 Minimize o impacto do seu negócio com uma mudança rápida e organizada.
               </p>
               <a
-                href="orcamento.html?tipo=escritorio"
+                href="orcamento.php?tipo=escritorio"
                 class="mt-auto inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
               >
                 Pedir Orçamento<span class="sr-only"> para mudanças de escritório</span>
@@ -144,7 +144,7 @@ $paginaAtual = 'servicos';
                 Soluções práticas para mudanças de quartos, com flexibilidade e rapidez.
               </p>
               <a
-                href="orcamento.html?tipo=estudantes"
+                href="orcamento.php?tipo=estudantes"
                 class="mt-auto inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
               >
                 Pedir Orçamento<span class="sr-only"> para quartos de estudantes</span>
@@ -169,7 +169,7 @@ $paginaAtual = 'servicos';
                 Transportes de poucos itens, com a mesma dedicação e profissionalismo.
               </p>
               <a
-                href="orcamento.html?tipo=pequenas"
+                href="orcamento.php?tipo=pequenas"
                 class="mt-auto inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
               >
                 Pedir Orçamento<span class="sr-only"> para pequenas mudanças</span>
@@ -235,7 +235,7 @@ $paginaAtual = 'servicos';
       
       <section aria-labelledby="t-recomendacao" class="px-4 sm:px-8 lg:px-16 pb-12">
         <div class="relative overflow-hidden rounded-2xl bg-sky-950 shadow-lg">
-          <!-- Fotografia de fundo, só do lado direito e muito suave -->
+          
           <img
             src="imagens/coimbra.png"
             alt=""
@@ -262,7 +262,7 @@ $paginaAtual = 'servicos';
             </div>
 
             <a
-              href="orcamento.html"
+              href="orcamento.php#recomendacao"
               class="inline-flex w-full md:w-auto shrink-0 items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Descobrir recomendação <span aria-hidden="true">→</span>
@@ -393,7 +393,7 @@ $paginaAtual = 'servicos';
             </div>
 
             <a
-              href="orcamento.html"
+              href="orcamento.php"
               class="inline-flex w-full md:w-auto shrink-0 items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3 font-semibold text-white shadow-md hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
             >
               Pedir Orçamento <span aria-hidden="true"></span>

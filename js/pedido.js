@@ -1,15 +1,12 @@
-// Valida os contactos, junta-os ao orçamento calculado e envia o pedido.
+// Pedido de orçamento (página Orçamento)
+// Valida os contactos, junta-lhes o orçamento calculado e envia tudo para o PHP 
+
 
 const formPedido = document.getElementById('form-pedido');
 const campoNome = document.getElementById('pedido-nome');
 const campoEmail = document.getElementById('pedido-email');
 const campoTelefone = document.getElementById('pedido-telefone');
 const campoData = document.getElementById('pedido-data');
-const campoObservacoes = document.getElementById('pedido-observacoes');
-
-const zonaPedido = document.getElementById('zona-pedido');
-const confirmacaoPedido = document.getElementById('confirmacao-pedido');
-const confirmacaoTexto = document.getElementById('confirmacao-texto');
 
 /* datas */
 
@@ -26,7 +23,7 @@ function dataDaquiA(dias) {
 // Não deixa escolher datas no passado
 campoData.min = dataDaquiA(0);
 
-// Preenche uma data aproximada a partir da resposta "Quando pretende mudar?" da recomendação
+
 function preencherDataAproximada(quando) {
   const diasPorResposta = { '2-semanas': 14, '1-mes': 30, '1-3-meses': 60 };
   const dias = diasPorResposta[quando];
@@ -72,39 +69,37 @@ function validarPedido() {
   return true;
 }
 
-/* envio */
+/* envio para o PHP */
 
-// Junta os contactos e o orçamento num só objeto (é isto que mais tarde vai para o Supabase)
-function criarPedido() {
-  const orcamento = calcularOrcamento();
-
-  return {
-    nome: campoNome.value.trim(),
-    email: campoEmail.value.trim(),
-    telefone: campoTelefone.value.replace(/\s/g, ''),
-    data_pretendida: campoData.value,
-    observacoes: campoObservacoes.value.trim(),
-    origem: orcamento.origem,
-    destino: orcamento.destino,
-    distancia_km: orcamento.distancia,
-    tipo_servico: orcamento.tipo.nome,
-    veiculo: orcamento.veiculo.nome,
-    extras: orcamento.listaExtras.map((extra) => extra.nome),
-    valor_estimado: orcamento.total,
-    estado: 'novo'
-  };
+// Acrescenta ao formulário do pedido um campo escondido (type="hidden")
+function campoEscondido(nome, valor) {
+  const campo = document.createElement('input');
+  campo.type = 'hidden';
+  campo.name = nome;
+  campo.value = valor;
+  campo.className = 'campo-orcamento';
+  formPedido.append(campo);
 }
 
-function mostrarConfirmacao(pedido) {
-  const data = new Date(pedido.data_pretendida).toLocaleDateString('pt-PT');
-  confirmacaoTexto.textContent =
-    `Obrigado, ${pedido.nome}. Recebemos o seu pedido (${pedido.origem} → ${pedido.destino}, ` +
-    `${formatoEuros.format(pedido.valor_estimado)}) para ${data}. ` +
-    `Vamos contactá-lo através de ${pedido.email}. Quando o site estiver ligado à base de dados, o pedido fica gravado.`;
 
-  zonaPedido.hidden = true;
-  confirmacaoPedido.hidden = false;
-  confirmacaoPedido.focus();
+function juntarOrcamentoAoPedido() {
+  for (const campo of formPedido.querySelectorAll('.campo-orcamento')) {
+    campo.remove();
+  }
+
+  const orcamento = calcularOrcamento();
+  const idTipo = tipoEscolhido().value;
+  const idVeiculo = campoVeiculo.value || tiposServico[idTipo].veiculoSugerido; 
+
+  campoEscondido('origem', orcamento.origem);
+  campoEscondido('destino', orcamento.destino);
+  campoEscondido('distancia_km', orcamento.distancia);
+  campoEscondido('tipo', idTipo);
+  campoEscondido('veiculo', idVeiculo);
+
+  for (const caixa of formOrcamento.querySelectorAll('input[name="extras"]:checked')) {
+    campoEscondido('extras[]', caixa.value); // os [] dizem ao PHP que é uma lista
+  }
 }
 
 formPedido.addEventListener('submit', (evento) => {
@@ -114,10 +109,8 @@ formPedido.addEventListener('submit', (evento) => {
   if (!validarOrcamento()) return;
   if (!validarPedido()) return;
 
-  const pedido = criarPedido();
-  console.log('Pedido de orçamento:', pedido); // mais tarde: gravar no Supabase
-  mostrarConfirmacao(pedido);
-  formPedido.reset();
+  juntarOrcamentoAoPedido();
+  formPedido.submit(); // envia para o orcamento.php (o submit() não volta a disparar este evento)
 });
 
 // A mensagem de erro de cada campo desaparece quando a pessoa o corrige
