@@ -1,3 +1,6 @@
+<?php
+$paginaAtual = 'inicio';
+?>
 <!doctype html>
 <html lang="pt-PT">
   <head>
@@ -26,86 +29,7 @@
 
   <body class="bg-white text-slate-900 font-['Inter',sans-serif] antialiased">
     
-    <header class="bg-white">
-      <div class="relative px-4 sm:px-8 lg:px-16 py-4 flex items-center justify-between gap-4">
-        
-
-        <a href="index.html" class="shrink-0">
-          <img
-            src="imagens/logosemfundo1.png"
-            alt="DAQUI PRAÍ Mudanças"
-            class="h-14 sm:h-16 md:h-20 w-auto"
-          />
-        </a>
-
-        
-        <button
-          type="button"
-          id="menu-botao"
-          aria-expanded="false"
-          aria-controls="menu-principal"
-          class="md:hidden flex items-center gap-3 rounded px-2 py-1.5 text-sm font-semibold text-sky-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-        >
-          Menu
-          <span id="menu-icone" aria-hidden="true" class="text-2xl leading-none">☰</span>
-        </button>
-
-    
-        <nav
-          id="menu-principal"
-          aria-label="Principal"
-          class="hidden md:block absolute right-4 top-full z-20 w-44 md:static md:w-auto"
-        >
-          <ul
-            class="flex flex-col md:flex-row md:items-center md:gap-6 overflow-hidden rounded-lg md:rounded-none text-sm font-semibold"
-          >
-            <li>
-              <a
-                href="index.html"
-                aria-current="page"
-                class="block px-4 py-3 text-center bg-orange-600 text-white md:bg-transparent md:text-sky-950 md:px-1 md:py-2 md:border-b-2 md:border-orange-600"
-                >Início</a
-              >
-            </li>
-            <li>
-              <a
-                href="sobre.html"
-                class="block px-4 py-3 text-center bg-sky-950 text-white border-t border-sky-800 hover:bg-sky-900 md:bg-transparent md:text-sky-950 md:border-t-0 md:px-1 md:py-2 md:border-b-2 md:border-transparent md:hover:bg-transparent md:hover:border-orange-600"
-                >Sobre nós</a
-              >
-            </li>
-            <li>
-              <a
-                href="servicos.html"
-                class="block px-4 py-3 text-center bg-sky-950 text-white border-t border-sky-800 hover:bg-sky-900 md:bg-transparent md:text-sky-950 md:border-t-0 md:px-1 md:py-2 md:border-b-2 md:border-transparent md:hover:bg-transparent md:hover:border-orange-600"
-                >Serviços</a
-              >
-            </li>
-            <li>
-              <a
-                href="orcamento.html"
-                class="block px-4 py-3 text-center bg-sky-950 text-white border-t border-sky-800 hover:bg-sky-900 md:bg-transparent md:text-sky-950 md:border-t-0 md:px-1 md:py-2 md:border-b-2 md:border-transparent md:hover:bg-transparent md:hover:border-orange-600"
-                >Orçamento</a
-              >
-            </li>
-            <li>
-              <a
-                href="contactos.html"
-                class="block px-4 py-3 text-center bg-sky-950 text-white border-t border-sky-800 hover:bg-sky-900 md:bg-transparent md:text-sky-950 md:border-t-0 md:px-1 md:py-2 md:border-b-2 md:border-transparent md:hover:bg-transparent md:hover:border-orange-600"
-                >Contactos</a
-              >
-            </li>
-          </ul>
-        </nav>
-        
-<a
-  href="orcamento.html"
-  class="hidden lg:inline-flex shrink-0 items-center justify-center rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
->
-  Pedir orçamento 
-</a>
-      </div>
-    </header>
+    <?php require __DIR__ . '/inc/header.php'; ?>
 
 
     <main>
@@ -680,61 +604,8 @@
   </section>
 
 </main>
-    <footer class="bg-slate-900 text-slate-300">
-      <div
-        class="px-4 sm:px-8 lg:px-16 py-10 flex flex-col items-center gap-8 md:grid md:grid-cols-[auto_1fr_auto] md:items-center"
-      >
-    
-        <a href="index.html" class="md:justify-self-start">
-          <img
-            src="imagens/logo_branco1.png"
-            alt="DAQUI PRAÍ Mudanças"
-            class="h-14 w-auto"
-          />
-        </a>
-
-    
-        <nav aria-label="Rodapé" class="md:justify-self-center">
-          <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-            <li>
-              <a href="index.html" aria-current="page" class="font-medium text-orange-500">Início</a>
-            </li>
-            <li><a href="sobre.html" class="hover:text-white">Sobre nós</a></li>
-            <li><a href="servicos.html" class="hover:text-white">Serviços</a></li>
-            <li><a href="orcamento.html" class="hover:text-white">Orçamento</a></li>
-            <li><a href="contactos.html" class="hover:text-white">Contactos</a></li>
-          </ul>
-        </nav>
-
-    
-        <div class="flex items-center gap-4 md:justify-self-end">
-          <a
-            href="#"
-            aria-label="Facebook da DAQUI PRAÍ"
-            class="flex rounded hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
-          >
-            <span aria-hidden="true" class="bi--facebook text-3xl"></span>
-          </a>
-          <a
-            href="#"
-            aria-label="Instagram da DAQUI PRAÍ"
-            class="flex rounded hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
-          >
-            <span aria-hidden="true" class="basil--instagram-outline text-3xl"></span>
-          </a>
-        </div>
-      </div>
-
-
-      <div class="border-t border-slate-700">
-        <p class="px-4 sm:px-8 lg:px-16 py-4 text-center text-xs text-slate-400">
-          © 2026 DAQUI PRAÍ. Todos os direitos reservados.
-        </p>
-      </div>
-    </footer>
+    <?php require __DIR__ . '/inc/footer.php'; ?>
    
-
-
     <script>
       (() => {
         const necessidade = document.getElementById('necessidade');

@@ -100,14 +100,14 @@ O site é feito em HTML, com o estilo escrito em Tailwind CSS e um design respon
 
 Não é necessário instalar dependências, Node.js ou npm.
 
-Para ver o site, abra o `index.html` no navegador, com duplo clique ou arrastando o ficheiro para uma janela do navegador. Durante o desenvolvimento usámos a extensão **Live Server** do Visual Studio Code, que abre o site em `http://127.0.0.1:5500` e atualiza a página sempre que um ficheiro é gravado.
+Para ver o site, abra o `index.php` no navegador, com duplo clique ou arrastando o ficheiro para uma janela do navegador. Durante o desenvolvimento usámos a extensão **Live Server** do Visual Studio Code, que abre o site em `http://127.0.0.1:5500` e atualiza a página sempre que um ficheiro é gravado.
 
 ```
 DAQUIPRAI/
-├── index.html          Início
-├── sobre.html          Sobre nós
-├── servicos.html       Serviços
-├── orcamento.html      Orçamento
+├── index.php          Início
+├── sobre.php          Sobre nós
+├── servicos.php       Serviços
+├── orcamento.php      Orçamento
 ├── css/
 │   ├── icones.css      ícones do site, organizados por página
 │   └── animacoes.css   animação dos carrosséis
@@ -124,8 +124,8 @@ O cabeçalho e o rodapé são iguais em todas as páginas, mudando apenas a pág
 Os elementos interativos feitos com JavaScript:
 
 - Menu do telemóvel: o botão Menu mostra e esconde a navegação, que abre por cima da página. Fecha com a tecla Escape, ao clicar fora do menu e quando a janela passa para ecrã largo (`js/menu.js`)
-- Separadores da página Orçamento: ao escolher um separador, mostra o seu painel e esconde o outro. Funcionam com o rato e com as setas do teclado, e o endereço da página indica o separador aberto, por isso a ligação `orcamento.html#recomendacao` abre diretamente o separador da recomendação (`js/separadores.js`)
-- Recomendação rápida da página inicial: ao escolher uma situação, mostra o serviço recomendado e uma ligação para pedir orçamento. Na opção "Outra situação", sugere o sistema de recomendação completo da página Orçamento (código no fim do `index.html`)
+- Separadores da página Orçamento: ao escolher um separador, mostra o seu painel e esconde o outro. Funcionam com o rato e com as setas do teclado, e o endereço da página indica o separador aberto, por isso a ligação `orcamento.php#recomendacao` abre diretamente o separador da recomendação (`js/separadores.js`)
+- Recomendação rápida da página inicial: ao escolher uma situação, mostra o serviço recomendado e uma ligação para pedir orçamento. Na opção "Outra situação", sugere o sistema de recomendação completo da página Orçamento (código no fim do `index.php`)
 
 Os elementos interativos feitos só com HTML e CSS:
 
@@ -134,7 +134,7 @@ Os elementos interativos feitos só com HTML e CSS:
 - Cartões de escolha do tipo de serviço e do tamanho da mudança: botões de opção escondidos e o seletor `:checked` (classe `peer-checked:` do Tailwind)
 - Corte na diagonal da imagem de abertura da página Serviços: propriedade `clip-path`
 
-As ligações "Pedir Orçamento" dos cartões da página Serviços já indicam o tipo de mudança (por exemplo, `orcamento.html?tipo=residencial`), para mais tarde o formulário de orçamento abrir com essa opção escolhida.
+As ligações "Pedir Orçamento" dos cartões da página Serviços já indicam o tipo de mudança (por exemplo, `orcamento.php?tipo=residencial`), para mais tarde o formulário de orçamento abrir com essa opção escolhida.
 
 Os testemunhos de clientes da página inicial são ilustrativos e foram criados para este projeto académico.
 

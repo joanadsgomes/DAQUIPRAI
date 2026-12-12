@@ -1,0 +1,73 @@
+<?php
+
+$paginaAtual = $paginaAtual ?? '';
+
+// As páginas do menu
+$paginasMenu = [
+    'inicio'    => ['index.php',     'Início'],
+    'sobre'     => ['sobre.php',     'Sobre nós'],
+    'servicos'  => ['servicos.php',  'Serviços'],
+    'orcamento' => ['orcamento.php', 'Orçamento'],
+    'contactos' => ['contactos.php', 'Contactos'],
+];
+
+// Classes dos links do menu
+$classeBase   = 'block px-4 py-3 text-center md:px-1 md:py-2 md:border-b-2';
+$classeAtiva  = 'bg-orange-600 text-white md:bg-transparent md:text-sky-950 md:border-orange-600';
+$classeNormal = 'bg-sky-950 text-white hover:bg-sky-900 md:bg-transparent md:text-sky-950 md:border-transparent md:hover:bg-transparent md:hover:border-orange-600';
+$classeLinha  = 'border-t border-sky-800 md:border-t-0'; // linha entre itens no telemóvel (todos menos o primeiro)
+?>
+<header class="bg-white">
+  <div class="relative px-4 sm:px-8 lg:px-16 py-4 flex items-center justify-between gap-4">
+    <!-- Logótipo: leva sempre à página inicial -->
+    <a href="index.php" class="shrink-0">
+      <img
+        src="imagens/logosemfundo1.png"
+        alt="DAQUI PRAÍ Mudanças, página inicial"
+        class="h-14 sm:h-16 md:h-20 w-auto"
+      />
+    </a>
+
+    <!-- Botão do menu: só visível em ecrãs pequenos; o comportamento está em js/menu.js -->
+    <button
+      type="button"
+      id="menu-botao"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      class="md:hidden flex items-center gap-3 rounded px-2 py-1.5 text-sm font-semibold text-sky-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
+    >
+      Menu
+      <span id="menu-icone" aria-hidden="true" class="text-2xl leading-none">☰</span>
+    </button>
+
+    <!-- Menu principal: no telemóvel abre por cima da página; no computador fica sempre visível -->
+    <nav
+      id="menu-principal"
+      aria-label="Principal"
+      class="hidden md:block absolute right-4 top-full z-20 w-44 md:static md:w-auto"
+    >
+      <ul class="flex flex-col md:flex-row md:items-center md:gap-6 overflow-hidden rounded-lg md:rounded-none text-sm font-semibold">
+        <?php $primeiro = true; ?>
+        <?php foreach ($paginasMenu as $chave => [$endereco, $texto]): ?>
+          <?php $ativa = ($chave === $paginaAtual); ?>
+          <li>
+            <a
+              href="<?= $endereco ?>"
+              class="<?= $classeBase ?> <?= $ativa ? $classeAtiva : $classeNormal ?> <?= $primeiro ? '' : $classeLinha ?>"
+              <?= $ativa ? 'aria-current="page"' : '' ?>
+            ><?= $texto ?></a>
+          </li>
+          <?php $primeiro = false; ?>
+        <?php endforeach; ?>
+      </ul>
+    </nav>
+
+    <!-- Botão de destaque- só em ecrãs largos  -->
+    <a
+      href="orcamento.php"
+      class="hidden lg:inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
+    >
+      Pedir orçamento <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>
