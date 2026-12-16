@@ -34,41 +34,34 @@ $paginaAtual = 'servicos';
     <?php require __DIR__ . '/inc/header.php'; ?>
 
     <main>
-      <section
-        aria-labelledby="t-hero"
-        class="relative overflow-hidden h-80 sm:h-96 md:h-[28rem] [clip-path:polygon(0_0,100%_0,100%_100%,0_90%)]"
-      >
-        
+      <!-- Imagem de abertura (igual à das páginas Sobre nós, Orçamento e Contactos) -->
+      <section aria-labelledby="t-hero" class="relative overflow-hidden bg-sky-950">
+
         <img
-          src="imagens/img_servicos.png"
+          src="imagens/coimbra_topo.png"
           alt=""
-          class="absolute inset-0 h-full w-full object-cover object-[center_80%]"
+          class="absolute inset-0 h-full w-full object-cover object-center"
         />
 
+
         <div
-          class="absolute inset-0 bg-gradient-to-r from-sky-950 via-sky-950/80 to-transparent md:via-sky-950/60"
+          aria-hidden="true"
+          class="absolute inset-0 bg-gradient-to-r from-sky-950/90 via-sky-950/50 to-sky-950/20"
         ></div>
 
-      
-        <div class="relative flex h-full flex-col items-start justify-center px-4 sm:px-6 lg:px-10 pb-8">
-          <h1
-            id="t-hero"
-            class="text-4xl sm:text-5xl md:text-7xl font-extrabold leading-none tracking-tight text-white"
-          >
-            Os nossos<br />
-            <span class="text-orange-600">serviços.</span>
+
+        <div class="relative px-4 sm:px-8 lg:px-16 py-14 md:py-20 text-white">
+          <h1 id="t-hero" class="mb-3 text-4xl md:text-5xl font-bold">
+            Os nossos serviços
           </h1>
 
-          <p class="mt-5 max-w-md text-base sm:text-lg text-white/90">
+          <p class="max-w-md text-base md:text-lg">
             Soluções completas para todas as suas necessidades, com a qualidade que nos distingue.
           </p>
-
-         
-          <span aria-hidden="true" class="mt-6 block h-1 w-16 rounded-full bg-orange-600"></span>
         </div>
       </section>
           
-      <section aria-labelledby="t-tipos" class="px-4 sm:px-8 lg:px-16 pt-4 pb-12">
+      <section aria-labelledby="t-tipos" class="px-4 sm:px-8 lg:px-16 pt-10 md:pt-12 pb-12">
        
         <span aria-hidden="true" class="mb-4 block h-1 w-20 rounded-full bg-orange-600"></span>
         <h2 id="t-tipos" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-sky-950">

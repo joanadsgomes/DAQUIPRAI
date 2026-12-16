@@ -134,7 +134,6 @@ Os elementos interativos feitos só com HTML e CSS:
 - Caixa da recomendação rápida que abre e fecha: elemento `<details>`
 - Carrosséis contínuos das vantagens (página Serviços) e dos testemunhos (página inicial): animação CSS com a lista duplicada, para recomeçar sem saltos. Param quando se passa o rato por cima e ficam parados para quem tem a opção de reduzir o movimento ligada no sistema (`css/animacoes.css`)
 - Cartões de escolha do tipo de serviço e do tamanho da mudança: botões de opção escondidos e o seletor `:checked` (classe `peer-checked:` do Tailwind)
-- Corte na diagonal da imagem de abertura da página Serviços: propriedade `clip-path`
 
 As ligações "Pedir Orçamento" dos cartões da página Serviços já indicam o tipo de mudança (por exemplo, `orcamento.php?tipo=residencial`), para mais tarde o formulário de orçamento abrir com essa opção escolhida.
 

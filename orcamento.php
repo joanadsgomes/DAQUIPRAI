@@ -188,54 +188,32 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
     <main>
 
+      <!-- Imagem de abertura (igual à das páginas Sobre nós e Contactos) -->
       <section aria-labelledby="t-hero" class="relative overflow-hidden bg-sky-950">
-        
+
         <img
-          src="imagens/img_servicos.png"
+          src="imagens/coimbra_topo.png"
           alt=""
-          class="absolute inset-0 h-full w-full object-cover object-[center_70%]"
+          class="absolute inset-0 h-full w-full object-cover object-center"
         />
 
-        
+
         <div
           aria-hidden="true"
-          class="absolute inset-0 bg-gradient-to-r from-sky-950/95 via-sky-950/70 to-sky-950/10"
+          class="absolute inset-0 bg-gradient-to-r from-sky-950/90 via-sky-950/50 to-sky-950/20"
         ></div>
 
-        
-        <div class="relative px-4 pb-24 pt-14 sm:px-8 sm:pt-20 lg:px-16 lg:pb-32 lg:pt-24">
-          <div class="max-w-2xl">
-            <h1
-              id="t-hero"
-              class="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
-            >
-              Orçamentos
-              <span class="block text-orange-500">rápidos e à sua medida</span>
-            </h1>
 
-            <p class="mt-5 max-w-lg text-base leading-relaxed text-white sm:text-lg">
-              Faça o seu orçamento de forma simples ou descubra a melhor opção com o nosso
-              sistema de recomendação.
-            </p>
-          </div>
+        <div class="relative px-4 sm:px-8 lg:px-16 py-14 md:py-20 text-white">
+          <h1 id="t-hero" class="mb-3 text-4xl md:text-5xl font-bold">
+            Orçamentos rápidos e à sua medida
+          </h1>
+
+          <p class="max-w-lg text-base md:text-lg">
+            Faça o seu orçamento de forma simples ou descubra a melhor opção com o nosso
+            sistema de recomendação.
+          </p>
         </div>
-
-        
-        <svg
-          viewBox="0 0 1440 90"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          class="absolute bottom-0 left-0 h-12 w-full sm:h-16"
-        >
-          <path
-            fill="#f97316"
-            d="M0,5 C220,35 370,90 700,65 C1000,45 1200,70 1440,35 L1440,90 L0,90 Z"
-          ></path>
-          <path
-            fill="#ffffff"
-            d="M0,30 C300,70 650,100 1000,65 C1200,45 1300,55 1440,35 L1440,90 L0,90 Z"
-          ></path>
-        </svg>
       </section>
 
       <section aria-labelledby="t-separadores" class="px-4 pt-6 pb-12 sm:px-8 sm:pt-10 lg:px-16">
