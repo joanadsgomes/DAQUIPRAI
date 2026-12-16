@@ -5,6 +5,7 @@
 -- As FOREIGN KEY garantem que o tipo, o veículo e os extras existem.
 
 -- Apagar primeiro as tabelas que dependem das outras
+DROP TABLE IF EXISTS mensagens;
 DROP TABLE IF EXISTS pedido_extras;
 DROP TABLE IF EXISTS pedidos;
 DROP TABLE IF EXISTS extras;
@@ -56,4 +57,15 @@ CREATE TABLE pedido_extras (
   pedido_id  INTEGER NOT NULL REFERENCES pedidos(id) ON DELETE CASCADE,  -- apagar o pedido apaga as suas linhas
   extra_id   INTEGER NOT NULL REFERENCES extras(id),
   PRIMARY KEY (pedido_id, extra_id)   -- o mesmo extra não pode aparecer duas vezes no mesmo pedido
+);
+
+-- Mensagens do formulário da página Contactos (não dependem de nenhuma outra tabela)
+CREATE TABLE mensagens (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome       TEXT    NOT NULL,
+  email      TEXT    NOT NULL,
+  assunto    TEXT    NOT NULL
+             CHECK (assunto IN ('informacoes', 'orcamento', 'servicos', 'sugestao', 'outro')),
+  mensagem   TEXT    NOT NULL,
+  criado_em  TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
 );

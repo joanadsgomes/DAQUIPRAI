@@ -18,9 +18,10 @@ try {
     $veiculos = $bd->query('SELECT COUNT(*) FROM veiculos')->fetchColumn();
     $extras   = $bd->query('SELECT COUNT(*) FROM extras')->fetchColumn();
     $pedidos  = $bd->query('SELECT COUNT(*) FROM pedidos')->fetchColumn();
+    $mensagens = $bd->query('SELECT COUNT(*) FROM mensagens')->fetchColumn();
 
     $mensagem = "Base de dados criada: $tipos tipos de serviço, $veiculos veículos, "
-              . "$extras extras e $pedidos pedidos de exemplo.";
+              . "$extras extras, $pedidos pedidos e $mensagens mensagens de exemplo.";
 } catch (PDOException $erro) {
     $mensagem = 'Erro ao criar a base de dados: ' . $erro->getMessage();
 }

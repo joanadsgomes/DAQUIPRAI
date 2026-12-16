@@ -35,3 +35,10 @@ INSERT INTO pedido_extras (pedido_id, extra_id) VALUES
   (1, 1),   -- Ana Silva: embalamento
   (1, 2),   -- Ana Silva: montagem
   (2, 2);   -- João Costa: montagem
+
+-- Mensagens de exemplo da página Contactos (dados fictícios)
+INSERT INTO mensagens (id, nome, email, assunto, mensagem, criado_em) VALUES
+  (1, 'Rita Almeida', 'rita.almeida@exemplo.pt', 'informacoes',
+      'Fazem mudanças ao fim de semana?', '2026-12-02 18:20:00'),
+  (2, 'Pedro Nunes',  'pedro.nunes@exemplo.pt',  'servicos',
+      'Gostava de saber se guardam móveis durante alguns dias.', '2026-12-04 11:45:00');

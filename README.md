@@ -108,12 +108,14 @@ DAQUIPRAI/
 ├── sobre.php          Sobre nós
 ├── servicos.php       Serviços
 ├── orcamento.php      Orçamento
+├── contactos.php      Contactos
 ├── css/
 │   ├── icones.css      ícones do site, organizados por página
 │   └── animacoes.css   animação dos carrosséis
 ├── js/
 │   ├── menu.js         menu do telemóvel
-│   └── separadores.js  separadores Orçamento | Recomendação
+│   ├── separadores.js  separadores Orçamento | Recomendação
+│   └── contactos.js    validação do formulário de contacto
 ├── imagens/            fotografias, logótipos e ícones
 ├── mockups/            esquemas feitos no draw.io
 └── README.md
