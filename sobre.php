@@ -29,7 +29,7 @@ $paginaAtual = 'sobre';
   </head>
 <body class="bg-white font-['Inter',sans-serif] text-sky-950 leading-relaxed antialiased">
     <?php require __DIR__ . '/inc/header.php'; ?>
-    <main>
+    <main id="conteudo">
 
   
 <section class="relative overflow-hidden bg-sky-950">

@@ -36,7 +36,7 @@ $paginaAtual = 'servicos';
     
     <?php require __DIR__ . '/inc/header.php'; ?>
 
-    <main>
+    <main id="conteudo">
       <!-- Imagem de abertura (igual à das páginas Sobre nós, Orçamento e Contactos) -->
       <section aria-labelledby="t-hero" class="relative overflow-hidden bg-sky-950">
 

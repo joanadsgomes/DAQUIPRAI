@@ -35,7 +35,7 @@ $paginaAtual = 'inicio';
     <?php require __DIR__ . '/inc/header.php'; ?>
 
 
-    <main>
+    <main id="conteudo">
 
   
   <section

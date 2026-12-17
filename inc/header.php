@@ -17,9 +17,16 @@ $classeAtiva  = 'bg-orange-600 text-white md:bg-transparent md:text-sky-950 md:b
 $classeNormal = 'bg-sky-950 text-white hover:bg-sky-900 md:bg-transparent md:text-sky-950 md:border-transparent md:hover:bg-transparent md:hover:border-orange-600';
 $classeLinha  = 'border-t border-sky-800 md:border-t-0'; // linha entre itens no telemóvel (todos menos o primeiro)
 ?>
+
+<a
+  href="#conteudo"
+  class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-orange-600 focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
+>
+  Saltar para o conteúdo
+</a>
 <header class="bg-white">
   <div class="relative px-4 sm:px-8 lg:px-16 py-4 flex items-center justify-between gap-4">
-    <!-- Logótipo: leva sempre à página inicial -->
+    
     <a href="index.php" class="shrink-0">
       <img
         src="imagens/logosemfundo1.png"
@@ -42,7 +49,7 @@ $classeLinha  = 'border-t border-sky-800 md:border-t-0'; // linha entre itens no
       <span id="menu-icone" aria-hidden="true" class="text-2xl leading-none">☰</span>
     </button>
 
-    <!-- Menu principal: no telemóvel abre por cima da página; no computador fica sempre visível -->
+    
     <nav
       id="menu-principal"
       aria-label="Principal"
@@ -64,7 +71,7 @@ $classeLinha  = 'border-t border-sky-800 md:border-t-0'; // linha entre itens no
       </ul>
     </nav>
 
-    <!-- Botão de destaque- só em ecrãs largos  -->
+    
     <a
       href="orcamento.php"
       class="hidden lg:inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"

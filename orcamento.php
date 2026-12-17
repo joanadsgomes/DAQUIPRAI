@@ -189,7 +189,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
     
     <?php require __DIR__ . '/inc/header.php'; ?> 
 
-    <main>
+    <main id="conteudo">
 
       <!-- Imagem de abertura (igual à das páginas Sobre nós e Contactos) -->
       <section aria-labelledby="t-hero" class="relative overflow-hidden bg-sky-950">

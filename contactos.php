@@ -122,7 +122,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
     <?php require __DIR__ . '/inc/header.php'; ?>
 
-    <main>
+    <main id="conteudo">
 
    
       <section aria-labelledby="t-contactos" class="relative overflow-hidden bg-sky-950">
