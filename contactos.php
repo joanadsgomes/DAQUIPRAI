@@ -17,7 +17,7 @@ $assuntos = [
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $erros = [];
 
-    // --- 1. Ler os dados (trim tira os espaços das pontas) ---
+    
     $nome     = trim($_POST['nome'] ?? '');
     $email    = trim($_POST['email'] ?? '');
     $assunto  = $_POST['assunto'] ?? '';
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'mensagem' => $mensagem,
             ]);
 
-            // Mensagem para mostrar uma vez, depois do redirecionamento
+            
             $_SESSION['contacto_enviado'] = [
                 'nome'  => $nome,
                 'email' => $email,
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (count($erros) > 0) {
         $_SESSION['contacto_erros'] = $erros;
-        // Guardar o que a pessoa escreveu, para voltar a aparecer no formulário
+        
         $_SESSION['contacto_dados'] = [
             'nome'     => $nome,
             'email'    => $email,
@@ -74,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
     }
 
-    // Volta à página com um GET, para o navegador não reenviar o formulário ao atualizar
+    
     header('Location: contactos.php#mensagem-contacto');
     exit;
 }
@@ -94,6 +94,9 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contactos · DAQUI PRAÍ</title>
+
+    <link rel="icon" href="imagens/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
 
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

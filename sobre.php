@@ -8,6 +8,9 @@ $paginaAtual = 'sobre';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sobre nós · DAQUI PRAÍ</title>
 
+    <link rel="icon" href="imagens/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
+
   
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -33,7 +36,7 @@ $paginaAtual = 'sobre';
 
 
   <img
-    src="imagens/coimbra_topo.png"
+    src="imagens/coimbra_topo.webp"
     alt=""
     class="absolute inset-0 h-full w-full object-cover object-center"
   >

@@ -151,6 +151,9 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Orçamento · DAQUI PRAÍ</title>
 
+    <link rel="icon" href="imagens/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
+
    
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -192,7 +195,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
       <section aria-labelledby="t-hero" class="relative overflow-hidden bg-sky-950">
 
         <img
-          src="imagens/coimbra_topo.png"
+          src="imagens/coimbra_topo.webp"
           alt=""
           class="absolute inset-0 h-full w-full object-cover object-center"
         />
