@@ -49,10 +49,17 @@
     </div>
   </div>
 
-  <!-- Direitos reservados -->
+    
+    
   <div class="border-t border-slate-700">
-    <p class="px-4 sm:px-8 lg:px-16 py-4 text-center text-xs text-slate-400">
-      © 2026 DAQUI PRAÍ. Todos os direitos reservados.
-    </p>
+    <div class="relative px-4 sm:px-8 lg:px-16 py-4 flex flex-col items-center gap-2 text-xs text-slate-400">
+      <p class="text-center">© 2026 DAQUI PRAÍ. Todos os direitos reservados.</p>
+      <a
+        href="admin/"
+        class="rounded hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:absolute sm:right-8 sm:top-1/2 sm:-translate-y-1/2 lg:right-16"
+      >
+        Área reservada
+      </a>
+    </div>
   </div>
 </footer>
