@@ -827,7 +827,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
             href="contactos.php"
             class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border-2 border-white px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-sky-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-sky-950 md:w-auto"
           >
-            Contacte-nos <span aria-hidden="true">→</span>
+            Contacte-nos <span aria-hidden="true"></span>
           </a>
         </div>
       </section>

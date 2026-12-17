@@ -1,11 +1,11 @@
 <?php
 
-$paginaAtual = 'contactos';
+$paginaAtual = 'contactos'; 
 
 date_default_timezone_set('Europe/Lisbon');
 session_start();
 
-// Assuntos do formulário: o código fica na base de dados, o texto aparece na lista
+
 $assuntos = [
     'informacoes' => 'Pedido de informações',
     'orcamento'   => 'Dúvida sobre um orçamento',
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $assunto  = $_POST['assunto'] ?? '';
     $mensagem = trim($_POST['mensagem'] ?? '');
 
-    // --- 2. Validar (as mesmas regras do js/contactos.js) ---
+    
     if (mb_strlen($nome) < 2 || mb_strlen($nome) > 100) {
         $erros[] = 'Indique o nome (entre 2 e 100 caracteres).';
     }
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erros[] = 'Escreva uma mensagem entre 10 e 1000 caracteres.';
     }
 
-    // --- 3. Gravar a mensagem ---
+   
     if (count($erros) === 0) {
         try {
             require __DIR__ . '/bd/ligacao.php';
@@ -65,6 +65,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (count($erros) > 0) {
         $_SESSION['contacto_erros'] = $erros;
+        // Guardar o que a pessoa escreveu, para voltar a aparecer no formulário
+        $_SESSION['contacto_dados'] = [
+            'nome'     => $nome,
+            'email'    => $email,
+            'assunto'  => $assunto,
+            'mensagem' => $mensagem,
+        ];
     }
 
     // Volta à página com um GET, para o navegador não reenviar o formulário ao atualizar
@@ -75,9 +82,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // mensagens deixadas pelo POST
 $contactoEnviado = $_SESSION['contacto_enviado'] ?? null;
 $contactoErros   = $_SESSION['contacto_erros'] ?? [];
-unset($_SESSION['contacto_enviado'], $_SESSION['contacto_erros']);
+$contactoDados   = $_SESSION['contacto_dados'] ?? ['nome' => '', 'email' => '', 'assunto' => '', 'mensagem' => ''];
+unset($_SESSION['contacto_enviado'], $_SESSION['contacto_erros'], $_SESSION['contacto_dados']);
 
-// Classes dos campos do formulário (iguais às do formulário do orçamento)
+
 $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30';
 ?>
 <!doctype html>
@@ -113,11 +121,11 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
     <main>
 
-      <!-- Imagem de abertura -->
+   
       <section aria-labelledby="t-contactos" class="relative overflow-hidden bg-sky-950">
 
         <img
-          src="imagens/coimbra_topo.png"
+          src="imagens/coimbra_topo.webp"
           alt=""
           class="absolute inset-0 h-full w-full object-cover object-center"
         />
@@ -144,7 +152,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
       <section class="px-4 sm:px-8 lg:px-16 py-10 md:py-12">
 
-        <!-- Mensagem depois de enviar o formulário -->
+        <!-- mensagem depois de enviar o formulário -->
         <?php if ($contactoEnviado !== null): ?>
           <div id="mensagem-contacto" role="status" class="mb-8 rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-emerald-900">
             <p class="font-semibold">Mensagem enviada.</p>
@@ -169,13 +177,13 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
         <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1fr_1.3fr_1.2fr]">
 
-          <!-- Contactos da empresa -->
+        
           <div>
             <h2 class="sr-only">Os nossos contactos</h2>
 
             <ul class="flex flex-col gap-7">
 
-              <!-- Morada -->
+         
               <li class="flex items-start gap-4">
                 <span aria-hidden="true" class="clarity--map-marker-line shrink-0 text-3xl"></span>
                 <div>
@@ -187,20 +195,9 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
                 </div>
               </li>
 
-              <!-- Telefone -->
+            
               <li class="flex items-start gap-4">
-                <svg
-                  class="size-[1.875rem] shrink-0 text-sky-950"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path>
-                </svg>
+                <span aria-hidden="true" class="icone-telefone shrink-0 text-3xl"></span>
                 <div>
                   <h3 class="mb-1 font-bold text-sky-950">Telefone</h3>
                   <a href="tel:+351239123456" class="text-sm text-slate-600 hover:text-orange-600">
@@ -209,21 +206,9 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
                 </div>
               </li>
 
-              <!-- Email -->
+           
               <li class="flex items-start gap-4">
-                <svg
-                  class="size-[1.875rem] shrink-0 text-sky-950"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="m2 7 10 6 10-6"></path>
-                </svg>
+                <span aria-hidden="true" class="icone-email shrink-0 text-3xl"></span>
                 <div>
                   <h3 class="mb-1 font-bold text-sky-950">Email</h3>
                   <a href="mailto:geral@daquiprai.pt" class="text-sm text-slate-600 hover:text-orange-600">
@@ -232,7 +217,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
                 </div>
               </li>
 
-              <!-- Horário -->
+            
               <li class="flex items-start gap-4">
                 <span aria-hidden="true" class="akar-icons--clock shrink-0 text-3xl"></span>
                 <div>
@@ -245,10 +230,12 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
               </li>
 
             </ul>
+
+        
           </div>
 
 
-          <!-- Formulário de contacto -->
+        
           <div class="rounded-lg border border-slate-100 bg-white p-6 shadow-md">
             <h2 class="text-xl font-bold text-sky-950">
               Envie-nos uma mensagem
@@ -256,7 +243,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
             <form id="form-contacto" action="contactos.php" method="post" novalidate class="mt-5 flex flex-col gap-5">
 
-              <!-- Nome -->
+              <!-- nome -->
               <div class="flex flex-col gap-1">
                 <label for="contacto-nome" class="text-sm font-semibold text-sky-950">
                   Nome <span class="text-red-700" aria-hidden="true">*</span>
@@ -269,13 +256,14 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
                   maxlength="100"
                   autocomplete="name"
                   placeholder="Ana Silva"
+                  value="<?= htmlspecialchars($contactoDados['nome']) ?>"
                   aria-describedby="erro-contacto-nome"
                   class="<?= $classeCampo ?>"
                 />
                 <p id="erro-contacto-nome" class="hidden text-sm text-red-700">Escreva o seu nome.</p>
               </div>
 
-              <!-- Email -->
+              <!-- email -->
               <div class="flex flex-col gap-1">
                 <label for="contacto-email" class="text-sm font-semibold text-sky-950">
                   Email <span class="text-red-700" aria-hidden="true">*</span>
@@ -287,13 +275,14 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
                   required
                   autocomplete="email"
                   placeholder="nome@exemplo.pt"
+                  value="<?= htmlspecialchars($contactoDados['email']) ?>"
                   aria-describedby="erro-contacto-email"
                   class="<?= $classeCampo ?>"
                 />
                 <p id="erro-contacto-email" class="hidden text-sm text-red-700">Escreva um email válido.</p>
               </div>
 
-              <!-- Assunto -->
+              <!-- assunto -->
               <div class="flex flex-col gap-1">
                 <label for="contacto-assunto" class="text-sm font-semibold text-sky-950">
                   Assunto <span class="text-red-700" aria-hidden="true">*</span>
@@ -307,13 +296,13 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
                 >
                   <option value="">Selecione uma opção</option>
                   <?php foreach ($assuntos as $codigo => $texto): ?>
-                    <option value="<?= $codigo ?>"><?= $texto ?></option>
+                    <option value="<?= $codigo ?>" <?= $contactoDados['assunto'] === $codigo ? 'selected' : '' ?>><?= $texto ?></option>
                   <?php endforeach; ?>
                 </select>
                 <p id="erro-contacto-assunto" class="hidden text-sm text-red-700">Escolha um assunto.</p>
               </div>
 
-              <!-- Mensagem -->
+              <!-- mensagem -->
               <div class="flex flex-col gap-1">
                 <label for="contacto-mensagem" class="text-sm font-semibold text-sky-950">
                   Mensagem <span class="text-red-700" aria-hidden="true">*</span>
@@ -327,24 +316,24 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
                   placeholder="Escreva a sua mensagem"
                   aria-describedby="erro-contacto-mensagem"
                   class="<?= $classeCampo ?>"
-                ></textarea>
+                ><?= htmlspecialchars($contactoDados['mensagem']) ?></textarea>
                 <p id="erro-contacto-mensagem" class="hidden text-sm text-red-700">
                   Escreva uma mensagem com pelo menos 10 caracteres.
                 </p>
               </div>
 
-              <!-- Botão -->
+            
               <button
                 type="submit"
                 class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-sky-950 px-8 py-3.5 font-semibold text-white shadow-md hover:bg-sky-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-950 focus-visible:ring-offset-2"
               >
-                Enviar mensagem <span aria-hidden="true">→</span>
+                Enviar mensagem <span aria-hidden="true"></span>
               </button>
             </form>
           </div>
 
 
-          <!-- Mapa (OpenStreetMap, sem bibliotecas: só um iframe) -->
+          <!-- mapa -->
           <div class="min-h-80 overflow-hidden rounded-lg border border-slate-100 shadow-md md:col-span-2 lg:col-span-1">
             <iframe
               src="https://www.openstreetmap.org/export/embed.html?bbox=-8.4400%2C40.1950%2C-8.3990%2C40.2160&amp;layer=mapnik&amp;marker=40.2056%2C-8.4195"

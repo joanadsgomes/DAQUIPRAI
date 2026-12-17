@@ -25,6 +25,12 @@ $classeNormal = 'text-sky-100 hover:bg-sky-900 hover:text-white';
            <?= $paginaAtual === 'pedidos' ? 'aria-current="page"' : '' ?>>Pedidos de orçamento</a>
       </li>
 
+      <li>
+        <a href="mensagens.php"
+           class="block rounded-lg px-3 py-2 <?= $paginaAtual === 'mensagens' ? $classeAtiva : $classeNormal ?>"
+           <?= $paginaAtual === 'mensagens' ? 'aria-current="page"' : '' ?>>Mensagens</a>
+      </li>
+
       <li class="mt-3 border-t border-sky-900 pt-3">
         <a href="../index.php" class="block rounded-lg px-3 py-2 <?= $classeNormal ?>">Ver o site ↗</a>
       </li>
