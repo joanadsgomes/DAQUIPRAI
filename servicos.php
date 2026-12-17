@@ -7,7 +7,7 @@ $paginaAtual = 'servicos';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Serviços · DAQUI PRAÍ</title>
-
+    <meta name="description" content="Veja os serviços da DAQUI PRAÍ: mudanças residenciais e de escritório, transporte de peças e outros serviços, com o veículo certo para cada caso." />
     <link rel="icon" href="imagens/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
 

@@ -94,7 +94,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contactos · DAQUI PRAÍ</title>
-
+    <meta name="description" content="Fale com a DAQUI PRAÍ: morada em Coimbra, telefone, email, horário de funcionamento e formulário para nos enviar a sua mensagem." />
     <link rel="icon" href="imagens/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
 

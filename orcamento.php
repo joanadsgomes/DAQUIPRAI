@@ -150,7 +150,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Orçamento · DAQUI PRAÍ</title>
-
+    <meta name="description" content="Calcule online o orçamento da sua mudança: escolha o serviço, o veículo e os extras e envie o pedido à DAQUI PRAÍ em poucos minutos." />
     <link rel="icon" href="imagens/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
 

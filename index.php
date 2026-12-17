@@ -7,7 +7,7 @@ $paginaAtual = 'inicio';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Início · DAQUI PRAÍ</title>
-
+    <meta name="description" content="Mudanças residenciais e de escritório em Coimbra e em todo o país. Peça online um orçamento rápido e sem compromisso à DAQUI PRAÍ." />
     <link rel="icon" href="imagens/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
 

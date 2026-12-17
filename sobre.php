@@ -7,7 +7,7 @@ $paginaAtual = 'sobre';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sobre nós · DAQUI PRAÍ</title>
-
+    <meta name="description" content="Conheça a DAQUI PRAÍ: a nossa equipa, a forma como trabalhamos e os valores que nos guiam em cada mudança, de Coimbra para todo o país." />
     <link rel="icon" href="imagens/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
 
