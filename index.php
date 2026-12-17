@@ -7,7 +7,7 @@ $paginaAtual = 'inicio';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Início · DAQUI PRAÍ</title>
-    
+
     <link rel="icon" href="imagens/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
 
@@ -44,7 +44,7 @@ $paginaAtual = 'inicio';
   >
 
     <img
-      src="imagens/img_servicos.png"
+      src="imagens/img_servicos.webp"
       alt=""
       fetchpriority="high"
       class="absolute inset-0 h-full w-full object-cover object-[center_70%]"

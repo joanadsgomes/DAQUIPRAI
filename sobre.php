@@ -98,7 +98,7 @@ $paginaAtual = 'sobre';
 
         
         <img
-          src="imagens/equipa.png"
+          src="imagens/equipa.webp"
           alt="Equipa da DAQUI PRAÍ a preparar uma mudança"
           width="800"
           height="600"
@@ -244,7 +244,7 @@ $paginaAtual = 'sobre';
 
   <!-- Fotografia de fundo -->
   <img
-    src="imagens/coimbra_rodape.png"
+    src="imagens/coimbra_rodape.webp"
     alt=""
     class="absolute inset-0 h-full w-full object-cover object-center"
   >

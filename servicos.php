@@ -127,7 +127,7 @@ $paginaAtual = 'servicos';
          
           <li class="flex flex-col sm:flex-row overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-md">
             <img
-              src="imagens/quarto.png"
+              src="imagens/quarto.webp"
               alt="Quarto de estudante com secretária e caixas"
               class="h-48 w-full object-cover sm:h-auto sm:min-h-[14rem] sm:w-2/5"
             />
@@ -152,7 +152,7 @@ $paginaAtual = 'servicos';
           
           <li class="flex flex-col sm:flex-row overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-md">
             <img
-              src="imagens/pacotes.png"
+              src="imagens/pacotes.webp"
               alt="Caixas de cartão empilhadas junto a uma planta"
               class="h-48 w-full object-cover sm:h-auto sm:min-h-[14rem] sm:w-2/5"
             />
@@ -233,7 +233,7 @@ $paginaAtual = 'servicos';
         <div class="relative overflow-hidden rounded-2xl bg-sky-950 shadow-lg">
           
           <img
-            src="imagens/coimbra.png"
+            src="imagens/coimbra.webp"
             alt=""
             class="absolute inset-0 h-full w-full object-cover"
           />
