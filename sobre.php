@@ -22,17 +22,17 @@ $paginaAtual = 'sobre';
     <link rel="stylesheet" href="css/icones.css" />
 
     
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>    <script src="js/tailwind-config.js"></script>
 
 
     <script src="js/menu.js" defer></script>
   </head>
-<body class="bg-white font-['Inter',sans-serif] text-sky-950 leading-relaxed antialiased">
+<body class="bg-white font-sans text-primaria leading-relaxed antialiased">
     <?php require __DIR__ . '/inc/header.php'; ?>
     <main id="conteudo">
 
   
-<section class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-sky-950 md:min-h-[19rem]">
+<section class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-primaria md:min-h-[19rem]">
 
 
   <img
@@ -47,7 +47,7 @@ $paginaAtual = 'sobre';
 
   <div
     aria-hidden="true"
-    class="absolute inset-0 bg-gradient-to-r from-sky-950/90 via-sky-950/50 to-sky-950/20"
+    class="absolute inset-0 bg-gradient-to-r from-primaria/90 via-primaria/50 to-primaria/20"
   ></div>
 
   
@@ -76,11 +76,11 @@ $paginaAtual = 'sobre';
         
           <div
             aria-hidden="true"
-            class="mt-2 mb-5 h-1 w-10 bg-orange-600"
+            class="mt-2 mb-5 h-1 w-10 bg-acento"
           ></div>
 
           <p class="mb-4 text-slate-600">
-            A <strong class="text-sky-950">DAQUI PRAÍ</strong>
+            A <strong class="text-primaria">DAQUI PRAÍ</strong>
             nasceu com um objetivo: tornar as mudanças mais simples,
             com um serviço de mudanças e transportes próximo,
             cuidado e organizado.
@@ -119,7 +119,7 @@ $paginaAtual = 'sobre';
 
       <div
         aria-hidden="true"
-        class="mt-2 mb-5 h-1 w-10 bg-orange-600"
+        class="mt-2 mb-5 h-1 w-10 bg-acento"
       ></div>
 
       <p class="mb-7 max-w-2xl text-slate-600">
@@ -134,7 +134,7 @@ $paginaAtual = 'sobre';
         <article class="rounded-lg border border-slate-100 bg-white p-6 text-center shadow-sm transition duration-200 motion-safe:hover:-translate-y-1 hover:shadow-md">
 
           <svg
-            class="mx-auto mb-4 size-10 text-sky-950"
+            class="mx-auto mb-4 size-10 text-primaria"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -161,7 +161,7 @@ $paginaAtual = 'sobre';
         <article class="rounded-lg border border-slate-100 bg-white p-6 text-center shadow-sm transition duration-200 motion-safe:hover:-translate-y-1 hover:shadow-md">
 
           <svg
-            class="mx-auto mb-4 size-10 text-sky-950"
+            class="mx-auto mb-4 size-10 text-primaria"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -188,7 +188,7 @@ $paginaAtual = 'sobre';
         <article class="rounded-lg border border-slate-100 bg-white p-6 text-center shadow-sm transition duration-200 motion-safe:hover:-translate-y-1 hover:shadow-md">
 
           <svg
-            class="mx-auto mb-4 size-10 text-sky-950"
+            class="mx-auto mb-4 size-10 text-primaria"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -219,7 +219,7 @@ $paginaAtual = 'sobre';
         <article class="rounded-lg border border-slate-100 bg-white p-6 text-center shadow-sm transition duration-200 motion-safe:hover:-translate-y-1 hover:shadow-md">
 
           <svg
-            class="mx-auto mb-4 size-10 text-sky-950"
+            class="mx-auto mb-4 size-10 text-primaria"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -243,7 +243,7 @@ $paginaAtual = 'sobre';
 
       </div>
     </section>
-        <section class="relative mx-4 sm:mx-8 lg:mx-16 mb-10 overflow-hidden rounded-lg bg-sky-950">
+        <section class="relative mx-4 sm:mx-8 lg:mx-16 mb-10 overflow-hidden rounded-lg bg-primaria">
 
   <!-- Fotografia de fundo -->
   <img

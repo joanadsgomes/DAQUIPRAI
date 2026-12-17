@@ -51,7 +51,7 @@ try {
 }
 
 // Classes dos separadores do filtro
-$classeFiltroAtivo  = 'bg-sky-950 text-white';
+$classeFiltroAtivo  = 'bg-primaria text-white';
 $classeFiltroNormal = 'bg-white text-slate-700 border border-slate-200 hover:border-orange-300';
 ?>
 <!DOCTYPE html>
@@ -62,14 +62,14 @@ $classeFiltroNormal = 'bg-white text-slate-700 border border-slate-200 hover:bor
   <title>Pedidos · DAQUI PRAÍ Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>  <script src="../js/tailwind-config.js"></script>
 </head>
-<body class="bg-slate-100 text-slate-900 font-['Inter',sans-serif] antialiased min-h-screen grid grid-cols-[15rem_1fr]">
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen grid grid-cols-[15rem_1fr]">
   <?php require __DIR__ . '/inc/menu.php'; ?>
 
   <main class="px-10 py-10">
     <div class="max-w-6xl">
-      <h1 class="text-3xl font-extrabold tracking-tight text-sky-950">Pedidos de orçamento</h1>
+      <h1 class="text-3xl font-extrabold tracking-tight text-primaria">Pedidos de orçamento</h1>
       <p class="mt-1 text-slate-600">Pedidos enviados pelo formulário da página Orçamento.</p>
 
       <?php if ($flash !== null): ?>
@@ -132,7 +132,7 @@ $classeFiltroNormal = 'bg-white text-slate-700 border border-slate-200 hover:bor
               <tbody class="divide-y divide-slate-100">
                 <?php foreach ($pedidos as $pedido): ?>
                   <tr class="hover:bg-slate-50">
-                    <td class="px-4 py-3 font-semibold text-sky-950">#<?= $pedido['id'] ?></td>
+                    <td class="px-4 py-3 font-semibold text-primaria">#<?= $pedido['id'] ?></td>
                     <td class="px-4 py-3 text-slate-600"><?= date('d/m/Y H:i', strtotime($pedido['criado_em'])) ?></td>
                     <td class="px-4 py-3">
                       <span class="block font-medium"><?= htmlspecialchars($pedido['nome']) ?></span>
@@ -148,7 +148,7 @@ $classeFiltroNormal = 'bg-white text-slate-700 border border-slate-200 hover:bor
                       </span>
                     </td>
                     <td class="px-4 py-3 text-right">
-                      <a href="pedido.php?id=<?= $pedido['id'] ?>" class="font-semibold text-orange-700 hover:underline">
+                      <a href="pedido.php?id=<?= $pedido['id'] ?>" class="font-semibold text-acento-escuro hover:underline">
                         Ver<span class="sr-only"> o pedido n.º <?= $pedido['id'] ?></span> →
                       </a>
                     </td>

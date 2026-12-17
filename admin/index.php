@@ -40,14 +40,14 @@ $totalPedidos = array_sum($contagem);
   <title>Painel · DAQUI PRAÍ Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>  <script src="../js/tailwind-config.js"></script>
 </head>
-<body class="bg-slate-100 text-slate-900 font-['Inter',sans-serif] antialiased min-h-screen grid grid-cols-[15rem_1fr]">
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen grid grid-cols-[15rem_1fr]">
   <?php require __DIR__ . '/inc/menu.php'; ?>
 
   <main class="px-10 py-10">
     <div class="max-w-6xl">
-      <h1 class="text-3xl font-extrabold tracking-tight text-sky-950">Painel</h1>
+      <h1 class="text-3xl font-extrabold tracking-tight text-primaria">Painel</h1>
       <p class="mt-1 text-slate-600">Resumo dos pedidos de orçamento recebidos pelo site.</p>
 
       <?php if ($erroBd): ?>
@@ -62,11 +62,11 @@ $totalPedidos = array_sum($contagem);
           <?php foreach ($estados as $codigo => $estado): ?>
             <li>
               <a href="pedidos.php?estado=<?= $codigo ?>"
-                 class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-orange-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600">
+                 class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-orange-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-acento">
                 <span class="inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold <?= $estado['cor'] ?>">
                   <?= $estado['nome'] ?>
                 </span>
-                <span class="mt-3 block text-4xl font-extrabold text-sky-950"><?= $contagem[$codigo] ?? 0 ?></span>
+                <span class="mt-3 block text-4xl font-extrabold text-primaria"><?= $contagem[$codigo] ?? 0 ?></span>
                 <span class="block text-sm text-slate-500">pedidos</span>
               </a>
             </li>
@@ -76,8 +76,8 @@ $totalPedidos = array_sum($contagem);
         <!-- Últimos pedidos -->
         <section class="mt-10" aria-labelledby="t-ultimos">
           <div class="flex items-baseline justify-between">
-            <h2 id="t-ultimos" class="text-xl font-bold text-sky-950">Últimos pedidos</h2>
-            <a href="pedidos.php" class="text-sm font-semibold text-orange-700 hover:underline">
+            <h2 id="t-ultimos" class="text-xl font-bold text-primaria">Últimos pedidos</h2>
+            <a href="pedidos.php" class="text-sm font-semibold text-acento-escuro hover:underline">
               Ver todos (<?= $totalPedidos ?>) →
             </a>
           </div>
@@ -102,7 +102,7 @@ $totalPedidos = array_sum($contagem);
                   <?php foreach ($ultimos as $pedido): ?>
                     <tr>
                       <td class="px-4 py-3">
-                        <a href="pedido.php?id=<?= $pedido['id'] ?>" class="font-semibold text-orange-700 hover:underline">
+                        <a href="pedido.php?id=<?= $pedido['id'] ?>" class="font-semibold text-acento-escuro hover:underline">
                           #<?= $pedido['id'] ?>
                         </a>
                       </td>

@@ -94,14 +94,14 @@ if (!$erroBd && $pedido === false) {
   <title><?= $pedido ? 'Pedido n.º ' . $pedido['id'] : 'Pedido' ?> · DAQUI PRAÍ Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>  <script src="../js/tailwind-config.js"></script>
 </head>
-<body class="bg-slate-100 text-slate-900 font-['Inter',sans-serif] antialiased min-h-screen grid grid-cols-[15rem_1fr]">
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen grid grid-cols-[15rem_1fr]">
   <?php require __DIR__ . '/inc/menu.php'; ?>
 
   <main class="px-10 py-10">
     <div class="max-w-5xl">
-      <a href="pedidos.php" class="text-sm font-semibold text-orange-700 hover:underline">← Todos os pedidos</a>
+      <a href="pedidos.php" class="text-sm font-semibold text-acento-escuro hover:underline">← Todos os pedidos</a>
 
       <?php if ($erroBd): ?>
         <p class="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800" role="alert">
@@ -109,12 +109,12 @@ if (!$erroBd && $pedido === false) {
         </p>
 
       <?php elseif ($pedido === false): ?>
-        <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-sky-950">Pedido não encontrado</h1>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-primaria">Pedido não encontrado</h1>
         <p class="mt-2 text-slate-600">Este pedido não existe ou já foi apagado.</p>
 
       <?php else: ?>
         <div class="mt-4 flex flex-wrap items-center gap-3">
-          <h1 class="text-3xl font-extrabold tracking-tight text-sky-950">Pedido n.º <?= $pedido['id'] ?></h1>
+          <h1 class="text-3xl font-extrabold tracking-tight text-primaria">Pedido n.º <?= $pedido['id'] ?></h1>
           <span class="rounded-full px-3 py-1 text-sm font-semibold <?= $estados[$pedido['estado']]['cor'] ?>">
             <?= $estados[$pedido['estado']]['nome'] ?>
           </span>
@@ -138,21 +138,21 @@ if (!$erroBd && $pedido === false) {
           <!-- Dados do pedido -->
           <div class="flex flex-col gap-6">
             <section aria-labelledby="t-cliente" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 id="t-cliente" class="text-lg font-bold text-sky-950">Cliente</h2>
+              <h2 id="t-cliente" class="text-lg font-bold text-primaria">Cliente</h2>
               <dl class="mt-4 grid grid-cols-[10rem_1fr] gap-y-3 text-sm">
                 <dt class="text-slate-500">Nome</dt>
                 <dd class="font-medium"><?= htmlspecialchars($pedido['nome']) ?></dd>
 
                 <dt class="text-slate-500">Email</dt>
                 <dd>
-                  <a href="mailto:<?= htmlspecialchars($pedido['email']) ?>" class="text-orange-700 hover:underline">
+                  <a href="mailto:<?= htmlspecialchars($pedido['email']) ?>" class="text-acento-escuro hover:underline">
                     <?= htmlspecialchars($pedido['email']) ?>
                   </a>
                 </dd>
 
                 <dt class="text-slate-500">Telefone</dt>
                 <dd>
-                  <a href="tel:+351<?= htmlspecialchars($pedido['telefone']) ?>" class="text-orange-700 hover:underline">
+                  <a href="tel:+351<?= htmlspecialchars($pedido['telefone']) ?>" class="text-acento-escuro hover:underline">
                     <?= htmlspecialchars($pedido['telefone']) ?>
                   </a>
                 </dd>
@@ -163,7 +163,7 @@ if (!$erroBd && $pedido === false) {
             </section>
 
             <section aria-labelledby="t-mudanca" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 id="t-mudanca" class="text-lg font-bold text-sky-950">Mudança</h2>
+              <h2 id="t-mudanca" class="text-lg font-bold text-primaria">Mudança</h2>
               <dl class="mt-4 grid grid-cols-[10rem_1fr] gap-y-3 text-sm">
                 <dt class="text-slate-500">Serviço</dt>
                 <dd class="font-medium"><?= htmlspecialchars($pedido['tipo']) ?></dd>
@@ -191,7 +191,7 @@ if (!$erroBd && $pedido === false) {
                 </dd>
 
                 <dt class="text-slate-500">Valor estimado</dt>
-                <dd class="text-xl font-extrabold text-orange-600"><?= number_format($pedido['valor_estimado'], 2, ',', ' ') ?> €</dd>
+                <dd class="text-xl font-extrabold text-acento"><?= number_format($pedido['valor_estimado'], 2, ',', ' ') ?> €</dd>
               </dl>
             </section>
           </div>
@@ -202,11 +202,11 @@ if (!$erroBd && $pedido === false) {
                   class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col gap-4">
               <input type="hidden" name="acao" value="estado">
               <fieldset>
-                <legend class="text-lg font-bold text-sky-950">Estado do pedido</legend>
+                <legend class="text-lg font-bold text-primaria">Estado do pedido</legend>
                 <div class="mt-3 flex flex-col gap-2">
                   <?php foreach ($estados as $codigo => $estado): ?>
                     <label class="flex items-center gap-3 text-sm">
-                      <input type="radio" name="estado" value="<?= $codigo ?>" class="h-4 w-4 accent-orange-600"
+                      <input type="radio" name="estado" value="<?= $codigo ?>" class="h-4 w-4 accent-acento"
                              <?= $pedido['estado'] === $codigo ? 'checked' : '' ?>>
                       <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold <?= $estado['cor'] ?>"><?= $estado['nome'] ?></span>
                     </label>
@@ -214,7 +214,7 @@ if (!$erroBd && $pedido === false) {
                 </div>
               </fieldset>
               <button type="submit"
-                      class="rounded-full bg-sky-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-950 focus-visible:ring-offset-2">
+                      class="rounded-full bg-primaria px-4 py-2.5 text-sm font-semibold text-white hover:bg-primaria-clara focus:outline-none focus-visible:ring-2 focus-visible:ring-primaria focus-visible:ring-offset-2">
                 Guardar estado
               </button>
             </form>

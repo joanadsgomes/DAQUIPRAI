@@ -143,7 +143,7 @@ function linhaResultado(rotulo, valor) {
   return `
     <div class="flex justify-between gap-4 py-2">
       <dt class="text-slate-600">${rotulo}</dt>
-      <dd class="text-right font-semibold text-sky-950">${valor}</dd>
+      <dd class="text-right font-semibold text-primaria">${valor}</dd>
     </div>
   `;
 }

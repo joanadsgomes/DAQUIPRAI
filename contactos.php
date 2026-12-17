@@ -86,7 +86,7 @@ $contactoDados   = $_SESSION['contacto_dados'] ?? ['nome' => '', 'email' => '', 
 unset($_SESSION['contacto_enviado'], $_SESSION['contacto_erros'], $_SESSION['contacto_dados']);
 
 
-$classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30';
+$classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30';
 ?>
 <!doctype html>
 <html lang="pt-PT">
@@ -109,7 +109,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
     <link rel="stylesheet" href="css/icones.css" />
 
 
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>    <script src="js/tailwind-config.js"></script>
 
 
     <script src="js/menu.js" defer></script>
@@ -118,14 +118,14 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
     <script src="js/contactos.js" defer></script>
   </head>
 
-  <body class="bg-white text-slate-900 font-['Inter',sans-serif] antialiased">
+  <body class="bg-white text-slate-900 font-sans antialiased">
 
     <?php require __DIR__ . '/inc/header.php'; ?>
 
     <main id="conteudo">
 
    
-      <section aria-labelledby="t-contactos" class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-sky-950 md:min-h-[19rem]">
+      <section aria-labelledby="t-contactos" class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-primaria md:min-h-[19rem]">
 
         <img
           src="imagens/coimbra_topo.webp"
@@ -139,7 +139,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
         <div
           aria-hidden="true"
-          class="absolute inset-0 bg-gradient-to-r from-sky-950/90 via-sky-950/50 to-sky-950/20"
+          class="absolute inset-0 bg-gradient-to-r from-primaria/90 via-primaria/50 to-primaria/20"
         ></div>
 
 
@@ -193,7 +193,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
               <li class="flex items-start gap-4">
                 <span aria-hidden="true" class="clarity--map-marker-line shrink-0 text-3xl"></span>
                 <div>
-                  <h3 class="mb-1 font-bold text-sky-950">Morada</h3>
+                  <h3 class="mb-1 font-bold text-primaria">Morada</h3>
                   <address class="not-italic text-sm text-slate-600">
                     Rua da Alegria, 123<br />
                     3000-001 Coimbra
@@ -205,8 +205,8 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
               <li class="flex items-start gap-4">
                 <span aria-hidden="true" class="icone-telefone shrink-0 text-3xl"></span>
                 <div>
-                  <h3 class="mb-1 font-bold text-sky-950">Telefone</h3>
-                  <a href="tel:+351239123456" class="text-sm text-slate-600 hover:text-orange-600">
+                  <h3 class="mb-1 font-bold text-primaria">Telefone</h3>
+                  <a href="tel:+351239123456" class="text-sm text-slate-600 hover:text-acento">
                     +351 239 123 456
                   </a>
                 </div>
@@ -216,8 +216,8 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
               <li class="flex items-start gap-4">
                 <span aria-hidden="true" class="icone-email shrink-0 text-3xl"></span>
                 <div>
-                  <h3 class="mb-1 font-bold text-sky-950">Email</h3>
-                  <a href="mailto:geral@daquiprai.pt" class="text-sm text-slate-600 hover:text-orange-600">
+                  <h3 class="mb-1 font-bold text-primaria">Email</h3>
+                  <a href="mailto:geral@daquiprai.pt" class="text-sm text-slate-600 hover:text-acento">
                     geral@daquiprai.pt
                   </a>
                 </div>
@@ -227,7 +227,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
               <li class="flex items-start gap-4">
                 <span aria-hidden="true" class="akar-icons--clock shrink-0 text-3xl"></span>
                 <div>
-                  <h3 class="mb-1 font-bold text-sky-950">Horário de funcionamento</h3>
+                  <h3 class="mb-1 font-bold text-primaria">Horário de funcionamento</h3>
                   <p class="text-sm text-slate-600">
                     Segunda a sexta: 8h00 – 19h00<br />
                     Sábados: 9h00 – 13h00
@@ -243,7 +243,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
         
           <div class="rounded-lg border border-slate-100 bg-white p-6 shadow-md">
-            <h2 class="text-xl font-bold text-sky-950">
+            <h2 class="text-xl font-bold text-primaria">
               Envie-nos uma mensagem
             </h2>
 
@@ -251,7 +251,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
               <!-- nome -->
               <div class="flex flex-col gap-1">
-                <label for="contacto-nome" class="text-sm font-semibold text-sky-950">
+                <label for="contacto-nome" class="text-sm font-semibold text-primaria">
                   Nome <span class="text-red-700" aria-hidden="true">*</span>
                 </label>
                 <input
@@ -271,7 +271,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
               <!-- email -->
               <div class="flex flex-col gap-1">
-                <label for="contacto-email" class="text-sm font-semibold text-sky-950">
+                <label for="contacto-email" class="text-sm font-semibold text-primaria">
                   Email <span class="text-red-700" aria-hidden="true">*</span>
                 </label>
                 <input
@@ -290,7 +290,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
               <!-- assunto -->
               <div class="flex flex-col gap-1">
-                <label for="contacto-assunto" class="text-sm font-semibold text-sky-950">
+                <label for="contacto-assunto" class="text-sm font-semibold text-primaria">
                   Assunto <span class="text-red-700" aria-hidden="true">*</span>
                 </label>
                 <select
@@ -310,7 +310,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
 
               <!-- mensagem -->
               <div class="flex flex-col gap-1">
-                <label for="contacto-mensagem" class="text-sm font-semibold text-sky-950">
+                <label for="contacto-mensagem" class="text-sm font-semibold text-primaria">
                   Mensagem <span class="text-red-700" aria-hidden="true">*</span>
                 </label>
                 <textarea
@@ -331,7 +331,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
             
               <button
                 type="submit"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-sky-950 px-8 py-3.5 font-semibold text-white shadow-md hover:bg-sky-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-950 focus-visible:ring-offset-2"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primaria px-8 py-3.5 font-semibold text-white shadow-md hover:bg-primaria-clara focus:outline-none focus-visible:ring-2 focus-visible:ring-primaria focus-visible:ring-offset-2"
               >
                 Enviar mensagem <span aria-hidden="true"></span>
               </button>

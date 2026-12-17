@@ -2,12 +2,12 @@
 
 $paginaAtual = $paginaAtual ?? '';
 
-$classeAtiva  = 'bg-sky-900 text-white font-semibold';
-$classeNormal = 'text-sky-100 hover:bg-sky-900 hover:text-white';
+$classeAtiva  = 'bg-primaria-clara text-white font-semibold';
+$classeNormal = 'text-sky-100 hover:bg-primaria-clara hover:text-white';
 ?>
-<aside class="sticky top-0 h-screen bg-sky-950 text-white flex flex-col">
+<aside class="sticky top-0 h-screen bg-primaria text-white flex flex-col">
 
-  <div class="px-5 py-5 border-b border-sky-900">
+  <div class="px-5 py-5 border-b border-primaria-clara">
     <span class="block text-2xl font-extrabold tracking-tight">DAQUI PRAÍ</span>
     <span class="block text-xs uppercase tracking-widest text-sky-300">administração</span>
   </div>
@@ -31,15 +31,15 @@ $classeNormal = 'text-sky-100 hover:bg-sky-900 hover:text-white';
            <?= $paginaAtual === 'mensagens' ? 'aria-current="page"' : '' ?>>Mensagens</a>
       </li>
 
-      <li class="mt-3 border-t border-sky-900 pt-3">
+      <li class="mt-3 border-t border-primaria-clara pt-3">
         <a href="../index.php" class="block rounded-lg px-3 py-2 <?= $classeNormal ?>">Ver o site ↗</a>
       </li>
     </ul>
   </nav>
 
   <!-- Terminar sessão é uma alteração: vai por POST, não por link -->
-  <form action="sair.php" method="post" class="px-3 py-4 border-t border-sky-900">
-    <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-sm text-sky-100 hover:bg-sky-900 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+  <form action="sair.php" method="post" class="px-3 py-4 border-t border-primaria-clara">
+    <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-sm text-sky-100 hover:bg-primaria-clara hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-acento-claro">
       Terminar sessão
     </button>
   </form>

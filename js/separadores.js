@@ -1,7 +1,7 @@
 const separadores = document.querySelectorAll('[role="tab"]');
 
 
-const classesAtivo = ['border-orange-600', 'bg-white', 'text-sky-950'];
+const classesAtivo = ['border-acento', 'bg-white', 'text-primaria'];
 const classesInativo = ['border-transparent', 'bg-slate-100', 'text-slate-600', 'hover:bg-slate-50'];
 
 function ativarSeparador(separadorEscolhido, darFoco = false) {

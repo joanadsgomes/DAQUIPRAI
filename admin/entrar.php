@@ -42,11 +42,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <title>Entrar · DAQUI PRAÍ Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>  <script src="../js/tailwind-config.js"></script>
 </head>
-<body class="bg-slate-100 text-slate-900 font-['Inter',sans-serif] antialiased min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
 
-  <header class="bg-sky-950 text-white">
+  <header class="bg-primaria text-white">
     <div class="px-6 py-4 flex items-baseline gap-2">
       <span class="text-2xl font-extrabold tracking-tight">DAQUI PRAÍ</span>
       <span class="text-xs uppercase tracking-widest text-sky-200">administração</span>
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="w-full max-w-sm flex flex-col gap-6">
 
       <div class="text-center">
-        <h1 class="text-3xl font-extrabold tracking-tight text-sky-950">Administração</h1>
+        <h1 class="text-3xl font-extrabold tracking-tight text-primaria">Administração</h1>
         <p class="mt-1 text-slate-500">Acesso reservado</p>
       </div>
 
@@ -75,20 +75,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <form action="entrar.php" method="post" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col gap-4">
         <div class="flex flex-col gap-1">
-          <label for="email" class="text-sm font-semibold text-sky-950">Email</label>
+          <label for="email" class="text-sm font-semibold text-primaria">Email</label>
           <input type="email" id="email" name="email" required autocomplete="username"
                  value="<?= htmlspecialchars($email) ?>"
-                 class="rounded-lg border border-slate-300 px-3 py-2 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30">
+                 class="rounded-lg border border-slate-300 px-3 py-2 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30">
         </div>
 
         <div class="flex flex-col gap-1">
-          <label for="palavra_passe" class="text-sm font-semibold text-sky-950">Palavra-passe</label>
+          <label for="palavra_passe" class="text-sm font-semibold text-primaria">Palavra-passe</label>
           <input type="password" id="palavra_passe" name="palavra_passe" required autocomplete="current-password"
-                 class="rounded-lg border border-slate-300 px-3 py-2 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30">
+                 class="rounded-lg border border-slate-300 px-3 py-2 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30">
         </div>
 
         <button type="submit"
-                class="rounded-full bg-orange-600 py-2.5 font-semibold text-white hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2">
+                class="rounded-full bg-acento py-2.5 font-semibold text-white hover:bg-acento-escuro focus:outline-none focus-visible:ring-2 focus-visible:ring-acento focus-visible:ring-offset-2">
           Entrar
         </button>
       </form>

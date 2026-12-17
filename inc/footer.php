@@ -21,7 +21,7 @@
         <?php foreach ($paginasMenu as $chave => [$endereco, $texto]): ?>
           <li>
             <?php if ($chave === $paginaAtual): ?>
-              <a href="<?= $endereco ?>" aria-current="page" class="font-medium text-orange-500"><?= $texto ?></a>
+              <a href="<?= $endereco ?>" aria-current="page" class="font-medium text-acento-claro"><?= $texto ?></a>
             <?php else: ?>
               <a href="<?= $endereco ?>" class="hover:text-white"><?= $texto ?></a>
             <?php endif; ?>
@@ -35,14 +35,14 @@
       <a
         href="#"
         aria-label="Facebook da DAQUI PRAÍ"
-        class="flex rounded hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+        class="flex rounded hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-acento-claro"
       >
         <span aria-hidden="true" class="bi--facebook text-3xl"></span>
       </a>
       <a
         href="#"
         aria-label="Instagram da DAQUI PRAÍ"
-        class="flex rounded hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+        class="flex rounded hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-acento-claro"
       >
         <span aria-hidden="true" class="basil--instagram-outline text-3xl"></span>
       </a>
@@ -56,7 +56,7 @@
       <p class="text-center">© 2026 DAQUI PRAÍ. Todos os direitos reservados.</p>
       <a
         href="admin/"
-        class="rounded hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:absolute sm:right-8 sm:top-1/2 sm:-translate-y-1/2 lg:right-16"
+        class="rounded hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-acento-claro sm:absolute sm:right-8 sm:top-1/2 sm:-translate-y-1/2 lg:right-16"
       >
         Área reservada
       </a>

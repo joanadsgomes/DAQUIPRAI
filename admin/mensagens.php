@@ -58,14 +58,14 @@ unset($_SESSION['flash']);
   <title>Mensagens · DAQUI PRAÍ Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>  <script src="../js/tailwind-config.js"></script>
 </head>
-<body class="bg-slate-100 text-slate-900 font-['Inter',sans-serif] antialiased min-h-screen grid grid-cols-[15rem_1fr]">
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen grid grid-cols-[15rem_1fr]">
   <?php require __DIR__ . '/inc/menu.php'; ?>
 
   <main class="px-10 py-10">
     <div class="max-w-4xl">
-      <h1 class="text-3xl font-extrabold tracking-tight text-sky-950">Mensagens</h1>
+      <h1 class="text-3xl font-extrabold tracking-tight text-primaria">Mensagens</h1>
       <p class="mt-1 text-slate-600">Mensagens enviadas pelo formulário da página Contactos.</p>
 
       <?php if ($flash !== null): ?>
@@ -94,10 +94,10 @@ unset($_SESSION['flash']);
 
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <h2 id="t-mensagem-<?= $m['id'] ?>" class="font-bold text-sky-950">
+                    <h2 id="t-mensagem-<?= $m['id'] ?>" class="font-bold text-primaria">
                       <?= htmlspecialchars($m['nome']) ?>
                     </h2>
-                    <a href="mailto:<?= htmlspecialchars($m['email']) ?>" class="text-sm text-orange-700 hover:underline">
+                    <a href="mailto:<?= htmlspecialchars($m['email']) ?>" class="text-sm text-acento-escuro hover:underline">
                       <?= htmlspecialchars($m['email']) ?>
                     </a>
                   </div>
@@ -107,7 +107,7 @@ unset($_SESSION['flash']);
                 </div>
 
                 <p class="mt-3">
-                  <span class="inline-block rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-900">
+                  <span class="inline-block rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-primaria-clara">
                     <?= $assuntos[$m['assunto']] ?? htmlspecialchars($m['assunto']) ?>
                   </span>
                 </p>

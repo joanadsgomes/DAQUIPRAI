@@ -165,7 +165,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
     <link rel="stylesheet" href="css/icones.css" />
 
     
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>    <script src="js/tailwind-config.js"></script>
 
     
     <script src="js/dados.js" defer></script>
@@ -185,14 +185,14 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
     <script src="js/separadores.js" defer></script>
   </head>
 
-  <body class="bg-white text-slate-900 font-['Inter',sans-serif] antialiased">
+  <body class="bg-white text-slate-900 font-sans antialiased">
     
     <?php require __DIR__ . '/inc/header.php'; ?> 
 
     <main id="conteudo">
 
       <!-- Imagem de abertura (igual à das páginas Sobre nós e Contactos) -->
-      <section aria-labelledby="t-hero" class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-sky-950 md:min-h-[19rem]">
+      <section aria-labelledby="t-hero" class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-primaria md:min-h-[19rem]">
 
         <img
           src="imagens/coimbra_topo.webp"
@@ -206,7 +206,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
         <div
           aria-hidden="true"
-          class="absolute inset-0 bg-gradient-to-r from-sky-950/90 via-sky-950/50 to-sky-950/20"
+          class="absolute inset-0 bg-gradient-to-r from-primaria/90 via-primaria/50 to-primaria/20"
         ></div>
 
 
@@ -232,7 +232,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky-100">
               <span aria-hidden="true" class="ant-design--home-outlined text-2xl"></span>
             </span>
-            <span class="text-sm font-semibold text-sky-950">1. Escolha o serviço</span>
+            <span class="text-sm font-semibold text-primaria">1. Escolha o serviço</span>
           </li>
 
           <!-- Passo 2 -->
@@ -241,7 +241,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky-100">
               <span aria-hidden="true" class="clarity--map-marker-line text-2xl"></span>
             </span>
-            <span class="text-sm font-semibold text-sky-950">2. Indique os detalhes</span>
+            <span class="text-sm font-semibold text-primaria">2. Indique os detalhes</span>
           </li>
 
           <!-- Passo 3 -->
@@ -250,7 +250,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky-100">
               <span aria-hidden="true" class="energy-icons--calculator-20-bold text-2xl"></span>
             </span>
-            <span class="text-sm font-semibold text-sky-950">3. Receba o seu orçamento</span>
+            <span class="text-sm font-semibold text-primaria">3. Receba o seu orçamento</span>
           </li>
         </ol>
       
@@ -288,7 +288,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
               id="tab-orcamento"
               aria-selected="true"
               aria-controls="painel-orcamento"
-              class="flex items-center justify-center gap-3 border-b-4 border-orange-600 bg-white px-4 py-4 text-center text-sm font-bold text-sky-950 sm:text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-600"
+              class="flex items-center justify-center gap-3 border-b-4 border-acento bg-white px-4 py-4 text-center text-sm font-bold text-primaria sm:text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-acento"
             >
               <span aria-hidden="true" class="energy-icons--calculator-20-bold shrink-0 text-2xl"></span>
               <span>Fazer um orçamento<span class="hidden sm:inline"> personalizado</span></span>
@@ -302,7 +302,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
               aria-selected="false"
               aria-controls="painel-recomendacao"
               tabindex="-1"
-              class="flex items-center justify-center gap-3 border-b-4 border-transparent bg-slate-100 px-4 py-4 text-center text-sm font-bold text-slate-600 hover:bg-slate-50 sm:text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-600"
+              class="flex items-center justify-center gap-3 border-b-4 border-transparent bg-slate-100 px-4 py-4 text-center text-sm font-bold text-slate-600 hover:bg-slate-50 sm:text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-acento"
             >
               <span aria-hidden="true" class="akar-icons--star shrink-0 text-2xl"></span>
               <span>Descobrir a recomendação<span class="hidden sm:inline"> ideal</span></span>
@@ -319,7 +319,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
           >
             
             <form id="form-orcamento" action="#" novalidate class="flex flex-col gap-8">
-              <h3 class="text-xl font-extrabold text-sky-950 sm:text-2xl">
+              <h3 class="text-xl font-extrabold text-primaria sm:text-2xl">
                 Conte-nos mais sobre a sua mudança
               </h3>
 
@@ -340,7 +340,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
                 <!-- origem -->
                 <div class="flex flex-col gap-1">
-                  <label for="origem" class="text-sm font-semibold text-sky-950">
+                  <label for="origem" class="text-sm font-semibold text-primaria">
                     Origem <span class="text-red-700" aria-hidden="true">*</span>
                   </label>
                   <div class="relative">
@@ -350,7 +350,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                       name="origem"
                       required
                       aria-describedby="erro-origem"
-                      class="w-full rounded-lg border border-slate-300 bg-white py-3 pl-10 pr-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30"
+                      class="w-full rounded-lg border border-slate-300 bg-white py-3 pl-10 pr-3 text-slate-800 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30"
                     >
                       <option value="">Escolha o distrito</option>
                       <option value="aveiro">Aveiro</option>
@@ -378,7 +378,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
                 <!-- destino -->
                 <div class="flex flex-col gap-1">
-                  <label for="destino" class="text-sm font-semibold text-sky-950">
+                  <label for="destino" class="text-sm font-semibold text-primaria">
                     Destino <span class="text-red-700" aria-hidden="true">*</span>
                   </label>
                   <div class="relative">
@@ -388,7 +388,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                       name="destino"
                       required
                       aria-describedby="erro-destino"
-                      class="w-full rounded-lg border border-slate-300 bg-white py-3 pl-10 pr-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30"
+                      class="w-full rounded-lg border border-slate-300 bg-white py-3 pl-10 pr-3 text-slate-800 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30"
                     >
                       <option value="">Escolha o distrito</option>
                       <option value="aveiro">Aveiro</option>
@@ -417,14 +417,14 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
               <!-- tipo de serviço -->
               <fieldset aria-describedby="erro-tipo">
-                <legend class="mb-3 text-sm font-semibold text-sky-950">
+                <legend class="mb-3 text-sm font-semibold text-primaria">
                   Tipo de serviço <span class="text-red-700" aria-hidden="true">*</span>
                 </legend>
 
                 <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
                   <label class="cursor-pointer">
                     <input type="radio" name="tipo" value="residencial" required class="peer sr-only" />
-                    <span class="flex h-full flex-col items-center gap-2 rounded-xl border-2 border-slate-200 p-4 text-center text-sm font-semibold text-sky-950 transition hover:border-orange-300 peer-checked:border-orange-600 peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-600 peer-focus-visible:ring-offset-2">
+                    <span class="flex h-full flex-col items-center gap-2 rounded-xl border-2 border-slate-200 p-4 text-center text-sm font-semibold text-primaria transition hover:border-orange-300 peer-checked:border-acento peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-acento peer-focus-visible:ring-offset-2">
                       <span aria-hidden="true" class="ant-design--home-outlined text-3xl"></span>
                       Mudança residencial
                     </span>
@@ -432,7 +432,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
                   <label class="cursor-pointer">
                     <input type="radio" name="tipo" value="escritorio" class="peer sr-only" />
-                    <span class="flex h-full flex-col items-center gap-2 rounded-xl border-2 border-slate-200 p-4 text-center text-sm font-semibold text-sky-950 transition hover:border-orange-300 peer-checked:border-orange-600 peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-600 peer-focus-visible:ring-offset-2">
+                    <span class="flex h-full flex-col items-center gap-2 rounded-xl border-2 border-slate-200 p-4 text-center text-sm font-semibold text-primaria transition hover:border-orange-300 peer-checked:border-acento peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-acento peer-focus-visible:ring-offset-2">
                       <span aria-hidden="true" class="andrsrxn--chair-office text-3xl"></span>
                       Mudança de escritório
                     </span>
@@ -440,7 +440,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
                   <label class="cursor-pointer">
                     <input type="radio" name="tipo" value="estudantes" class="peer sr-only" />
-                    <span class="flex h-full flex-col items-center gap-2 rounded-xl border-2 border-slate-200 p-4 text-center text-sm font-semibold text-sky-950 transition hover:border-orange-300 peer-checked:border-orange-600 peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-600 peer-focus-visible:ring-offset-2">
+                    <span class="flex h-full flex-col items-center gap-2 rounded-xl border-2 border-slate-200 p-4 text-center text-sm font-semibold text-primaria transition hover:border-orange-300 peer-checked:border-acento peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-acento peer-focus-visible:ring-offset-2">
                       <span aria-hidden="true" class="cbi--rooms-bedroom text-3xl"></span>
                       Quartos de estudantes
                     </span>
@@ -448,7 +448,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
                   <label class="cursor-pointer">
                     <input type="radio" name="tipo" value="pequenas" class="peer sr-only" />
-                    <span class="flex h-full flex-col items-center gap-2 rounded-xl border-2 border-slate-200 p-4 text-center text-sm font-semibold text-sky-950 transition hover:border-orange-300 peer-checked:border-orange-600 peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-600 peer-focus-visible:ring-offset-2">
+                    <span class="flex h-full flex-col items-center gap-2 rounded-xl border-2 border-slate-200 p-4 text-center text-sm font-semibold text-primaria transition hover:border-orange-300 peer-checked:border-acento peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-acento peer-focus-visible:ring-offset-2">
                       <span aria-hidden="true" class="boxicons--package-filled text-3xl"></span>
                       Pequenas mudanças
                     </span>
@@ -459,11 +459,11 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
               <!-- veículo -->
               <div class="flex flex-col gap-1">
-                <label for="veiculo" class="text-sm font-semibold text-sky-950">Selecione o veículo</label>
+                <label for="veiculo" class="text-sm font-semibold text-primaria">Selecione o veículo</label>
                 <select
                   id="veiculo"
                   name="veiculo"
-                  class="w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30"
+                  class="w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30"
                 >
                   <option value="">Ainda não sei (recomendem-me um)</option>
                   <option value="carrinha-pequena">Carrinha pequena</option>
@@ -474,20 +474,20 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
               <!--serviços adicionais -->
               <fieldset>
-                <legend class="mb-3 text-sm font-semibold text-sky-950">
+                <legend class="mb-3 text-sm font-semibold text-primaria">
                   Serviços adicionais <span class="font-normal text-slate-500">(opcional)</span>
                 </legend>
                 <div class="flex flex-col gap-3">
                   <label class="flex items-center gap-3 text-slate-700">
-                    <input type="checkbox" name="extras" value="embalamento" class="h-5 w-5 accent-orange-600" />
+                    <input type="checkbox" name="extras" value="embalamento" class="h-5 w-5 accent-acento" />
                     Embalamento
                   </label>
                   <label class="flex items-center gap-3 text-slate-700">
-                    <input type="checkbox" name="extras" value="montagem" class="h-5 w-5 accent-orange-600" />
+                    <input type="checkbox" name="extras" value="montagem" class="h-5 w-5 accent-acento" />
                     Desmontagem e montagem de móveis
                   </label>
                   <label class="flex items-center gap-3 text-slate-700">
-                    <input type="checkbox" name="extras" value="objetos-especiais" class="h-5 w-5 accent-orange-600" />
+                    <input type="checkbox" name="extras" value="objetos-especiais" class="h-5 w-5 accent-acento" />
                     Transporte de pianos e objetos especiais
                   </label>
                 </div>
@@ -496,7 +496,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
               
               <button
                 type="submit"
-                class="mx-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-600 px-8 py-3.5 font-semibold text-white shadow-md hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 sm:w-auto"
+                class="mx-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-acento px-8 py-3.5 font-semibold text-white shadow-md hover:bg-acento-escuro focus:outline-none focus-visible:ring-2 focus-visible:ring-acento focus-visible:ring-offset-2 sm:w-auto"
               >
                 Calcular orçamento <span aria-hidden="true"></span>
               </button>
@@ -510,15 +510,15 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
               aria-live="polite"
               class="mt-8 rounded-2xl border border-sky-100 bg-sky-50 p-6 focus:outline-none sm:p-8"
             >
-              <h3 class="text-lg font-extrabold text-sky-950 sm:text-xl">O seu orçamento estimado</h3>
+              <h3 class="text-lg font-extrabold text-primaria sm:text-xl">O seu orçamento estimado</h3>
 
               <!-- Linhas com cada parte do cálculo -->
               <dl id="resultado-linhas" class="mt-4 divide-y divide-sky-100 text-sm"></dl>
 
               <!-- Total -->
               <div class="mt-4 flex items-baseline justify-between gap-4 border-t-2 border-sky-200 pt-4">
-                <span class="font-bold text-sky-950">Total estimado</span>
-                <span id="resultado-total" class="text-3xl font-extrabold text-orange-600"></span>
+                <span class="font-bold text-primaria">Total estimado</span>
+                <span id="resultado-total" class="text-3xl font-extrabold text-acento"></span>
               </div>
 
               <p class="mt-3 text-xs text-slate-500">
@@ -527,7 +527,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
               
               <!-- Pedido de orçamento- dados de contacto -->
               <div id="zona-pedido" class="mt-8 border-t border-sky-200 pt-6">
-                <h4 class="text-lg font-extrabold text-sky-950">Gostou deste valor? Peça o seu orçamento</h4>
+                <h4 class="text-lg font-extrabold text-primaria">Gostou deste valor? Peça o seu orçamento</h4>
                 <p class="mt-1 text-sm text-slate-600">
                   Deixe os seus contactos e a nossa equipa entra em contacto consigo para confirmar os detalhes.
                 </p>
@@ -535,7 +535,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                 <form id="form-pedido" action="orcamento.php" method="post" novalidate class="mt-5 grid gap-5 sm:grid-cols-2">
                   <!-- Nome -->
                   <div class="flex flex-col gap-1 sm:col-span-2">
-                    <label for="pedido-nome" class="text-sm font-semibold text-sky-950">
+                    <label for="pedido-nome" class="text-sm font-semibold text-primaria">
                       Nome <span class="text-red-700" aria-hidden="true">*</span>
                     </label>
                     <input
@@ -546,14 +546,14 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                       autocomplete="name"
                       placeholder="Ana Silva"
                       aria-describedby="erro-pedido-nome"
-                      class="rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30"
+                      class="rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30"
                     />
                     <p id="erro-pedido-nome" class="hidden text-sm text-red-700">Escreva o seu nome.</p>
                   </div>
 
                   <!-- Email -->
                   <div class="flex flex-col gap-1">
-                    <label for="pedido-email" class="text-sm font-semibold text-sky-950">
+                    <label for="pedido-email" class="text-sm font-semibold text-primaria">
                       Email <span class="text-red-700" aria-hidden="true">*</span>
                     </label>
                     <input
@@ -564,14 +564,14 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                       autocomplete="email"
                       placeholder="nome@exemplo.pt"
                       aria-describedby="erro-pedido-email"
-                      class="rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30"
+                      class="rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30"
                     />
                     <p id="erro-pedido-email" class="hidden text-sm text-red-700">Escreva um email válido.</p>
                   </div>
 
                   <!-- Telefone -->
                   <div class="flex flex-col gap-1">
-                    <label for="pedido-telefone" class="text-sm font-semibold text-sky-950">
+                    <label for="pedido-telefone" class="text-sm font-semibold text-primaria">
                       Telefone <span class="text-red-700" aria-hidden="true">*</span>
                     </label>
                     <input
@@ -582,7 +582,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                       autocomplete="tel"
                       placeholder="912 345 678"
                       aria-describedby="erro-pedido-telefone"
-                      class="rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30"
+                      class="rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30"
                     />
                     <p id="erro-pedido-telefone" class="hidden text-sm text-red-700">
                       Escreva um número português com 9 dígitos.
@@ -591,7 +591,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
                   <!-- Data pretendida -->
                   <div class="flex flex-col gap-1">
-                    <label for="pedido-data" class="text-sm font-semibold text-sky-950">
+                    <label for="pedido-data" class="text-sm font-semibold text-primaria">
                       Data pretendida <span class="text-red-700" aria-hidden="true">*</span>
                     </label>
                     <input
@@ -600,14 +600,14 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                       type="date"
                       required
                       aria-describedby="erro-pedido-data"
-                      class="rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30"
+                      class="rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30"
                     />
                     <p id="erro-pedido-data" class="hidden text-sm text-red-700">Escolha uma data a partir de hoje.</p>
                   </div>
 
                   <!-- Observações -->
                   <div class="flex flex-col gap-1 sm:col-span-2">
-                    <label for="pedido-observacoes" class="text-sm font-semibold text-sky-950">
+                    <label for="pedido-observacoes" class="text-sm font-semibold text-primaria">
                       Observações <span class="font-normal text-slate-500">(opcional)</span>
                     </label>
                     <textarea
@@ -616,7 +616,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                       rows="3"
                       maxlength="500"
                       placeholder="Ex.: 3.º andar sem elevador"
-                      class="rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30"
+                      class="rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30"
                     ></textarea>
                   </div>
 
@@ -624,7 +624,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                   <div class="sm:col-span-2">
                     <button
                       type="submit"
-                      class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-sky-950 px-8 py-3.5 font-semibold text-white shadow-md hover:bg-sky-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-950 focus-visible:ring-offset-2 sm:w-auto"
+                      class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primaria px-8 py-3.5 font-semibold text-white shadow-md hover:bg-primaria-clara focus:outline-none focus-visible:ring-2 focus-visible:ring-primaria focus-visible:ring-offset-2 sm:w-auto"
                     >
                       Enviar pedido de orçamento <span aria-hidden="true">→</span>
                     </button>
@@ -664,7 +664,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                   <span aria-hidden="true" class="akar-icons--star text-2xl"></span>
                 </span>
                 <div>
-                  <h3 class="text-xl font-extrabold text-sky-950 sm:text-2xl">Não tem a certeza?</h3>
+                  <h3 class="text-xl font-extrabold text-primaria sm:text-2xl">Não tem a certeza?</h3>
                   <p class="mt-1 text-slate-700">
                     Responda a algumas perguntas e deixe-nos recomendar a melhor opção para si.
                   </p>
@@ -673,7 +673,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
               <!-- tamanho da mudança -->
               <fieldset aria-describedby="erro-tamanho">
-                <legend class="mb-3 flex items-center gap-2 text-sm font-semibold text-sky-950">
+                <legend class="mb-3 flex items-center gap-2 text-sm font-semibold text-primaria">
                   <span aria-hidden="true" class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-100 text-xs">1</span>
                   Qual é o tamanho da sua mudança?
                   <span class="text-red-700" aria-hidden="true">*</span>
@@ -682,27 +682,27 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                 <div class="grid gap-3 sm:grid-cols-3">
                   <label class="cursor-pointer">
                     <input type="radio" name="tamanho" value="pequena" required class="peer sr-only" />
-                    <span class="flex h-full flex-col items-center gap-1 rounded-xl border-2 border-slate-200 p-4 text-center transition hover:border-orange-300 peer-checked:border-orange-600 peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-600 peer-focus-visible:ring-offset-2">
+                    <span class="flex h-full flex-col items-center gap-1 rounded-xl border-2 border-slate-200 p-4 text-center transition hover:border-orange-300 peer-checked:border-acento peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-acento peer-focus-visible:ring-offset-2">
                       <span aria-hidden="true" class="boxicons--package-filled text-3xl"></span>
-                      <span class="text-sm font-semibold text-sky-950">Pequena</span>
+                      <span class="text-sm font-semibold text-primaria">Pequena</span>
                       <span class="text-xs text-slate-500">Poucos artigos</span>
                     </span>
                   </label>
 
                   <label class="cursor-pointer">
                     <input type="radio" name="tamanho" value="media" class="peer sr-only" />
-                    <span class="flex h-full flex-col items-center gap-1 rounded-xl border-2 border-slate-200 p-4 text-center transition hover:border-orange-300 peer-checked:border-orange-600 peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-600 peer-focus-visible:ring-offset-2">
+                    <span class="flex h-full flex-col items-center gap-1 rounded-xl border-2 border-slate-200 p-4 text-center transition hover:border-orange-300 peer-checked:border-acento peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-acento peer-focus-visible:ring-offset-2">
                       <span aria-hidden="true" class="cbi--rooms-bedroom text-3xl"></span>
-                      <span class="text-sm font-semibold text-sky-950">Média</span>
+                      <span class="text-sm font-semibold text-primaria">Média</span>
                       <span class="text-xs text-slate-500">Casa ou apartamento</span>
                     </span>
                   </label>
 
                   <label class="cursor-pointer">
                     <input type="radio" name="tamanho" value="grande" class="peer sr-only" />
-                    <span class="flex h-full flex-col items-center gap-1 rounded-xl border-2 border-slate-200 p-4 text-center transition hover:border-orange-300 peer-checked:border-orange-600 peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-600 peer-focus-visible:ring-offset-2">
+                    <span class="flex h-full flex-col items-center gap-1 rounded-xl border-2 border-slate-200 p-4 text-center transition hover:border-orange-300 peer-checked:border-acento peer-checked:bg-orange-50 peer-focus-visible:ring-2 peer-focus-visible:ring-acento peer-focus-visible:ring-offset-2">
                       <span aria-hidden="true" class="ant-design--home-outlined text-3xl"></span>
-                      <span class="text-sm font-semibold text-sky-950">Grande</span>
+                      <span class="text-sm font-semibold text-primaria">Grande</span>
                       <span class="text-xs text-slate-500">Moradia completa</span>
                     </span>
                   </label>
@@ -712,14 +712,14 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
               <!--quando -->
               <div class="flex flex-col gap-2">
-                <label for="rec-quando" class="flex items-center gap-2 text-sm font-semibold text-sky-950">
+                <label for="rec-quando" class="flex items-center gap-2 text-sm font-semibold text-primaria">
                   <span aria-hidden="true" class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-100 text-xs">2</span>
                   Quando pretende realizar a mudança?
                 </label>
                 <select
                   id="rec-quando"
                   name="quando"
-                  class="w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30"
+                  class="w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-800 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/30"
                 >
                   <option value="">Selecione uma data aproximada</option>
                   <option value="2-semanas">Nas próximas 2 semanas</option>
@@ -731,21 +731,21 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
               <!--Serviços extra -->
               <fieldset>
-                <legend class="mb-3 flex items-center gap-2 text-sm font-semibold text-sky-950">
+                <legend class="mb-3 flex items-center gap-2 text-sm font-semibold text-primaria">
                   <span aria-hidden="true" class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-100 text-xs">3</span>
                   Precisa de algum serviço extra?
                 </legend>
                 <div class="flex flex-col gap-3 pl-8">
                   <label class="flex items-center gap-3 text-slate-700">
-                    <input type="checkbox" name="rec-extras" value="embalamento" class="h-5 w-5 accent-orange-600" />
+                    <input type="checkbox" name="rec-extras" value="embalamento" class="h-5 w-5 accent-acento" />
                     Embalamento
                   </label>
                   <label class="flex items-center gap-3 text-slate-700">
-                    <input type="checkbox" name="rec-extras" value="montagem" class="h-5 w-5 accent-orange-600" />
+                    <input type="checkbox" name="rec-extras" value="montagem" class="h-5 w-5 accent-acento" />
                     Desmontagem e montagem de móveis
                   </label>
                   <label class="flex items-center gap-3 text-slate-700">
-                    <input type="checkbox" name="rec-extras" value="objetos-especiais" class="h-5 w-5 accent-orange-600" />
+                    <input type="checkbox" name="rec-extras" value="objetos-especiais" class="h-5 w-5 accent-acento" />
                     Transporte de pianos e objetos especiais
                   </label>
                 </div>
@@ -754,7 +754,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
             
               <button
                 type="submit"
-                class="mx-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-sky-950 px-8 py-3.5 font-semibold text-white shadow-md hover:bg-sky-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-950 focus-visible:ring-offset-2 sm:w-auto"
+                class="mx-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-primaria px-8 py-3.5 font-semibold text-white shadow-md hover:bg-primaria-clara focus:outline-none focus-visible:ring-2 focus-visible:ring-primaria focus-visible:ring-offset-2 sm:w-auto"
               >
                 Obter recomendação <span aria-hidden="true">→</span>
               </button>
@@ -769,7 +769,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
             >
               <div class="flex items-center gap-3">
                 <span aria-hidden="true" class="akar-icons--star text-2xl"></span>
-                <h3 class="text-lg font-extrabold text-sky-950 sm:text-xl">O nosso resultado</h3>
+                <h3 class="text-lg font-extrabold text-primaria sm:text-xl">O nosso resultado</h3>
               </div>
               <p class="mt-1 text-sm text-slate-600">Com base nas suas respostas, sugerimos:</p>
 
@@ -778,11 +778,11 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
                 <div>
                   <span
                     id="rec-servico"
-                    class="inline-block rounded-lg bg-sky-950 px-3 py-1.5 text-sm font-semibold text-white"
+                    class="inline-block rounded-lg bg-primaria px-3 py-1.5 text-sm font-semibold text-white"
                   ></span>
                   <p class="mt-3 text-slate-600">
                     desde
-                    <span id="rec-preco" class="text-4xl font-extrabold text-sky-950"></span>
+                    <span id="rec-preco" class="text-4xl font-extrabold text-primaria"></span>
                   </p>
                   <p class="mt-2 text-xs text-slate-500">
                     *Valor mínimo, para mudanças até 15 km. O preço inclui a equipa recomendada; o valor
@@ -798,7 +798,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
               <button
                 type="button"
                 id="usar-recomendacao"
-                class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3 font-semibold text-white shadow-md hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 sm:w-auto"
+                class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-acento px-6 py-3 font-semibold text-white shadow-md hover:bg-acento-escuro focus:outline-none focus-visible:ring-2 focus-visible:ring-acento focus-visible:ring-offset-2 sm:w-auto"
               >
                 Usar esta recomendação <span aria-hidden="true">→</span>
               </button>
@@ -810,7 +810,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
         
       <section aria-labelledby="t-ajuda" class="px-4 pb-12 sm:px-8 lg:px-16">
         <div
-          class="mx-auto flex max-w-6xl flex-col gap-6 rounded-2xl bg-sky-950 p-6 shadow-lg sm:p-8 md:flex-row md:items-center"
+          class="mx-auto flex max-w-6xl flex-col gap-6 rounded-2xl bg-primaria p-6 shadow-lg sm:p-8 md:flex-row md:items-center"
         >
           <!-- Ícone branco (a cor vem do text-white) -->
           <span aria-hidden="true" class="coolicons--handshake shrink-0 text-5xl text-white"></span>
@@ -827,7 +827,7 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
 
           <a
             href="contactos.php"
-            class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border-2 border-white px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-sky-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-sky-950 md:w-auto"
+            class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border-2 border-white px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-primaria focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primaria md:w-auto"
           >
             Contacte-nos <span aria-hidden="true"></span>
           </a>

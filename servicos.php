@@ -25,20 +25,20 @@ $paginaAtual = 'servicos';
     <link rel="stylesheet" href="css/animacoes.css" />
 
   
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>    <script src="js/tailwind-config.js"></script>
 
     
     <script src="js/menu.js" defer></script>
   </head>
 
-  <body class="bg-white text-slate-900 font-['Inter',sans-serif] antialiased">
+  <body class="bg-white text-slate-900 font-sans antialiased">
     
     
     <?php require __DIR__ . '/inc/header.php'; ?>
 
     <main id="conteudo">
       <!-- Imagem de abertura (igual à das páginas Sobre nós, Orçamento e Contactos) -->
-      <section aria-labelledby="t-hero" class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-sky-950 md:min-h-[19rem]">
+      <section aria-labelledby="t-hero" class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-primaria md:min-h-[19rem]">
 
         <img
           src="imagens/coimbra_topo.webp"
@@ -52,7 +52,7 @@ $paginaAtual = 'servicos';
 
         <div
           aria-hidden="true"
-          class="absolute inset-0 bg-gradient-to-r from-sky-950/90 via-sky-950/50 to-sky-950/20"
+          class="absolute inset-0 bg-gradient-to-r from-primaria/90 via-primaria/50 to-primaria/20"
         ></div>
 
 
@@ -69,8 +69,8 @@ $paginaAtual = 'servicos';
           
       <section aria-labelledby="t-tipos" class="px-4 sm:px-8 lg:px-16 pt-10 md:pt-12 pb-12">
        
-        <span aria-hidden="true" class="mb-4 block h-1 w-20 rounded-full bg-orange-600"></span>
-        <h2 id="t-tipos" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-sky-950">
+        <span aria-hidden="true" class="mb-4 block h-1 w-20 rounded-full bg-acento"></span>
+        <h2 id="t-tipos" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-primaria">
           Tipos de serviços
         </h2>
         <p class="mt-2 text-slate-700">Escolha o serviço ideal para si e conte com a nossa equipa.</p>
@@ -91,13 +91,13 @@ $paginaAtual = 'servicos';
               <span class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-200/70">
                 <span aria-hidden="true" class="ant-design--home-outlined text-2xl"></span>
               </span>
-              <h3 class="text-lg font-bold text-sky-950">Mudanças Residenciais</h3>
+              <h3 class="text-lg font-bold text-primaria">Mudanças Residenciais</h3>
               <p class="text-sm text-slate-600">
                 A sua casa, em boas mãos. Mudanças seguras e eficientes.
               </p>
               <a
                 href="orcamento.php?tipo=residencial"
-                class="mt-auto inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
+                class="mt-auto inline-flex items-center gap-2 rounded-full bg-acento px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-acento-escuro focus:outline-none focus-visible:ring-2 focus-visible:ring-acento focus-visible:ring-offset-2"
               >
                 Pedir Orçamento<span class="sr-only"> para mudanças residenciais</span>
                 <span aria-hidden="true">→</span>
@@ -119,13 +119,13 @@ $paginaAtual = 'servicos';
               <span class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-200/70">
                 <span aria-hidden="true" class="andrsrxn--chair-office text-2xl"></span>
               </span>
-              <h3 class="text-lg font-bold text-sky-950">Mudanças de Escritório</h3>
+              <h3 class="text-lg font-bold text-primaria">Mudanças de Escritório</h3>
               <p class="text-sm text-slate-600">
                 Minimize o impacto do seu negócio com uma mudança rápida e organizada.
               </p>
               <a
                 href="orcamento.php?tipo=escritorio"
-                class="mt-auto inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
+                class="mt-auto inline-flex items-center gap-2 rounded-full bg-acento px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-acento-escuro focus:outline-none focus-visible:ring-2 focus-visible:ring-acento focus-visible:ring-offset-2"
               >
                 Pedir Orçamento<span class="sr-only"> para mudanças de escritório</span>
                 <span aria-hidden="true">→</span>
@@ -147,13 +147,13 @@ $paginaAtual = 'servicos';
               <span class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-200/70">
                 <span aria-hidden="true" class="cbi--rooms-bedroom text-2xl"></span>
               </span>
-              <h3 class="text-lg font-bold text-sky-950">Quartos de Estudantes</h3>
+              <h3 class="text-lg font-bold text-primaria">Quartos de Estudantes</h3>
               <p class="text-sm text-slate-600">
                 Soluções práticas para mudanças de quartos, com flexibilidade e rapidez.
               </p>
               <a
                 href="orcamento.php?tipo=estudantes"
-                class="mt-auto inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
+                class="mt-auto inline-flex items-center gap-2 rounded-full bg-acento px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-acento-escuro focus:outline-none focus-visible:ring-2 focus-visible:ring-acento focus-visible:ring-offset-2"
               >
                 Pedir Orçamento<span class="sr-only"> para quartos de estudantes</span>
                 <span aria-hidden="true">→</span>
@@ -175,13 +175,13 @@ $paginaAtual = 'servicos';
               <span class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-200/70">
                 <span aria-hidden="true" class="boxicons--package-filled text-2xl"></span>
               </span>
-              <h3 class="text-lg font-bold text-sky-950">Pequenas Mudanças</h3>
+              <h3 class="text-lg font-bold text-primaria">Pequenas Mudanças</h3>
               <p class="text-sm text-slate-600">
                 Transportes de poucos itens, com a mesma dedicação e profissionalismo.
               </p>
               <a
                 href="orcamento.php?tipo=pequenas"
-                class="mt-auto inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
+                class="mt-auto inline-flex items-center gap-2 rounded-full bg-acento px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-acento-escuro focus:outline-none focus-visible:ring-2 focus-visible:ring-acento focus-visible:ring-offset-2"
               >
                 Pedir Orçamento<span class="sr-only"> para pequenas mudanças</span>
                 <span aria-hidden="true">→</span>
@@ -196,11 +196,11 @@ $paginaAtual = 'servicos';
         <!-- Título com o traço laranja por baixo -->
         <h2
           id="t-complementares"
-          class="inline-block border-b-[3px] border-orange-600 pb-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-sky-950"
+          class="inline-block border-b-[3px] border-acento pb-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-primaria"
         >
           Serviços complementares
         </h2>
-        <p class="mt-3 font-medium text-sky-950">
+        <p class="mt-3 font-medium text-primaria">
           Facilitamos ainda mais o seu processo de mudança.
         </p>
 
@@ -210,7 +210,7 @@ $paginaAtual = 'servicos';
             class="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center shadow-sm"
           >
             <span aria-hidden="true" class="boxicons--package-filled text-4xl"></span>
-            <h3 class="text-sm sm:text-base font-semibold text-sky-950">Embalamento de bens</h3>
+            <h3 class="text-sm sm:text-base font-semibold text-primaria">Embalamento de bens</h3>
           </li>
 
           
@@ -218,7 +218,7 @@ $paginaAtual = 'servicos';
             class="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center shadow-sm"
           >
             <span aria-hidden="true" class="game-icons--hand-truck text-4xl"></span>
-            <h3 class="text-sm sm:text-base font-semibold text-sky-950">
+            <h3 class="text-sm sm:text-base font-semibold text-primaria">
               Desmontagem e montagem de móveis
             </h3>
           </li>
@@ -228,7 +228,7 @@ $paginaAtual = 'servicos';
             class="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center shadow-sm"
           >
             <span aria-hidden="true" class="picon--piano text-4xl"></span>
-            <h3 class="text-sm sm:text-base font-semibold text-sky-950">
+            <h3 class="text-sm sm:text-base font-semibold text-primaria">
               Transporte de pianos e objetos especiais
             </h3>
           </li>
@@ -238,14 +238,14 @@ $paginaAtual = 'servicos';
             class="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center shadow-sm"
           >
             <span aria-hidden="true" class="boxicons--package-filled text-4xl"></span>
-            <h3 class="text-sm sm:text-base font-semibold text-sky-950">Material de embalagem</h3>
+            <h3 class="text-sm sm:text-base font-semibold text-primaria">Material de embalagem</h3>
           </li>
         </ul>
       </section>
 
       
       <section aria-labelledby="t-recomendacao" class="px-4 sm:px-8 lg:px-16 pb-12">
-        <div class="relative overflow-hidden rounded-2xl bg-sky-950 shadow-lg">
+        <div class="relative overflow-hidden rounded-2xl bg-primaria shadow-lg">
           
           <img
             src="imagens/coimbra.webp"
@@ -256,7 +256,7 @@ $paginaAtual = 'servicos';
             class="absolute inset-0 h-full w-full object-cover"
           />
           
-          <div class="absolute inset-0 bg-gradient-to-r from-sky-950/85 via-sky-950/50 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-primaria/85 via-primaria/50 to-transparent"></div>
 
           
           <div class="relative flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-center">
@@ -277,7 +277,7 @@ $paginaAtual = 'servicos';
 
             <a
               href="orcamento.php#recomendacao"
-              class="inline-flex w-full md:w-auto shrink-0 items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              class="inline-flex w-full md:w-auto shrink-0 items-center justify-center gap-2 rounded-full bg-acento px-6 py-3 text-sm font-semibold text-white shadow hover:bg-acento-escuro focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Descobrir recomendação <span aria-hidden="true">→</span>
             </a>
@@ -302,7 +302,7 @@ $paginaAtual = 'servicos';
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100">
                   <span aria-hidden="true" class="bi--shield-check text-2xl"></span>
                 </span>
-                <p class="text-sm text-sky-950 whitespace-nowrap">
+                <p class="text-sm text-primaria whitespace-nowrap">
                   <strong class="block font-semibold">Segurança</strong>
                   em todas as etapas
                 </p>
@@ -311,7 +311,7 @@ $paginaAtual = 'servicos';
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100">
                   <span aria-hidden="true" class="akar-icons--clock text-2xl"></span>
                 </span>
-                <p class="text-sm text-sky-950 whitespace-nowrap">
+                <p class="text-sm text-primaria whitespace-nowrap">
                   <strong class="block font-semibold">Pontualidade</strong>
                   garantida
                 </p>
@@ -320,7 +320,7 @@ $paginaAtual = 'servicos';
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100">
                   <span aria-hidden="true" class="mdi--account-group text-2xl"></span>
                 </span>
-                <p class="text-sm text-sky-950 whitespace-nowrap">
+                <p class="text-sm text-primaria whitespace-nowrap">
                   <strong class="block font-semibold">Equipa especializada</strong>
                   e de confiança
                 </p>
@@ -329,7 +329,7 @@ $paginaAtual = 'servicos';
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100">
                   <span aria-hidden="true" class="akar-icons--star text-2xl"></span>
                 </span>
-                <p class="text-sm text-sky-950 whitespace-nowrap">
+                <p class="text-sm text-primaria whitespace-nowrap">
                   <strong class="block font-semibold">A sua satisfação</strong>
                   é a nossa prioridade
                 </p>
@@ -342,7 +342,7 @@ $paginaAtual = 'servicos';
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100">
                   <span class="bi--shield-check text-2xl"></span>
                 </span>
-                <p class="text-sm text-sky-950 whitespace-nowrap">
+                <p class="text-sm text-primaria whitespace-nowrap">
                   <strong class="block font-semibold">Segurança</strong>
                   em todas as etapas
                 </p>
@@ -351,7 +351,7 @@ $paginaAtual = 'servicos';
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100">
                   <span class="akar-icons--clock text-2xl"></span>
                 </span>
-                <p class="text-sm text-sky-950 whitespace-nowrap">
+                <p class="text-sm text-primaria whitespace-nowrap">
                   <strong class="block font-semibold">Pontualidade</strong>
                   garantida
                 </p>
@@ -360,7 +360,7 @@ $paginaAtual = 'servicos';
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100">
                   <span class="mdi--account-group text-2xl"></span>
                 </span>
-                <p class="text-sm text-sky-950 whitespace-nowrap">
+                <p class="text-sm text-primaria whitespace-nowrap">
                   <strong class="block font-semibold">Equipa especializada</strong>
                   e de confiança
                 </p>
@@ -369,7 +369,7 @@ $paginaAtual = 'servicos';
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100">
                   <span class="akar-icons--star text-2xl"></span>
                 </span>
-                <p class="text-sm text-sky-950 whitespace-nowrap">
+                <p class="text-sm text-primaria whitespace-nowrap">
                   <strong class="block font-semibold">A sua satisfação</strong>
                   é a nossa prioridade
                 </p>
@@ -401,7 +401,7 @@ $paginaAtual = 'servicos';
           
           <div class="flex flex-1 flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
             <div>
-              <h2 id="t-pronto" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-sky-950">
+              <h2 id="t-pronto" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-primaria">
                 Pronto para mudar?
               </h2>
               <p class="mt-2 text-slate-700">
@@ -411,7 +411,7 @@ $paginaAtual = 'servicos';
 
             <a
               href="orcamento.php"
-              class="inline-flex w-full md:w-auto shrink-0 items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3 font-semibold text-white shadow-md hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
+              class="inline-flex w-full md:w-auto shrink-0 items-center justify-center gap-2 rounded-full bg-acento px-6 py-3 font-semibold text-white shadow-md hover:bg-acento-escuro focus:outline-none focus-visible:ring-2 focus-visible:ring-acento focus-visible:ring-offset-2"
             >
               Pedir Orçamento <span aria-hidden="true"></span>
             </a>

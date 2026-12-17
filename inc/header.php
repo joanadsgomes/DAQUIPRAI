@@ -13,14 +13,14 @@ $paginasMenu = [
 
 // Classes dos links do menu
 $classeBase   = 'block px-4 py-3 text-center md:px-1 md:py-2 md:border-b-2';
-$classeAtiva  = 'bg-orange-600 text-white md:bg-transparent md:text-sky-950 md:border-orange-600';
-$classeNormal = 'bg-sky-950 text-white hover:bg-sky-900 md:bg-transparent md:text-sky-950 md:border-transparent md:hover:bg-transparent md:hover:border-orange-600';
+$classeAtiva  = 'bg-acento text-white md:bg-transparent md:text-primaria md:border-acento';
+$classeNormal = 'bg-primaria text-white hover:bg-primaria-clara md:bg-transparent md:text-primaria md:border-transparent md:hover:bg-transparent md:hover:border-acento';
 $classeLinha  = 'border-t border-sky-800 md:border-t-0'; // linha entre itens no telemóvel (todos menos o primeiro)
 ?>
 
 <a
   href="#conteudo"
-  class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-orange-600 focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
+  class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-acento focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
 >
   Saltar para o conteúdo
 </a>
@@ -43,7 +43,7 @@ $classeLinha  = 'border-t border-sky-800 md:border-t-0'; // linha entre itens no
       id="menu-botao"
       aria-expanded="false"
       aria-controls="menu-principal"
-      class="md:hidden flex items-center gap-3 rounded px-2 py-1.5 text-sm font-semibold text-sky-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
+      class="md:hidden flex items-center gap-3 rounded px-2 py-1.5 text-sm font-semibold text-primaria focus:outline-none focus-visible:ring-2 focus-visible:ring-acento"
     >
       Menu
       <span id="menu-icone" aria-hidden="true" class="text-2xl leading-none">☰</span>
@@ -76,7 +76,7 @@ $classeLinha  = 'border-t border-sky-800 md:border-t-0'; // linha entre itens no
     <?php if ($paginaAtual !== 'orcamento'): ?>
     <a
       href="orcamento.php"
-      class="hidden lg:inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
+      class="hidden lg:inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-acento px-5 py-3 text-sm font-semibold text-white transition hover:bg-acento-escuro focus:outline-none focus-visible:ring-2 focus-visible:ring-acento focus-visible:ring-offset-2"
     >
       Pedir orçamento <span aria-hidden="true"></span>
     </a>
