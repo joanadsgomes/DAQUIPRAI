@@ -46,6 +46,8 @@ $paginaAtual = 'inicio';
     <img
       src="imagens/img_servicos.webp"
       alt=""
+      width="1672"
+      height="941"
       fetchpriority="high"
       class="absolute inset-0 h-full w-full object-cover object-[center_70%]"
     >
@@ -217,6 +219,8 @@ $paginaAtual = 'inicio';
           <img
             src="imagens/destaques1.jpeg"
             alt="Caixas de mudança numa sala"
+            width="1024"
+            height="576"
             loading="lazy"
             class="aspect-[4/3] w-full object-cover"
           >
@@ -240,6 +244,8 @@ $paginaAtual = 'inicio';
           <img
             src="imagens/destaques2.jpeg"
             alt="Escritório com mesa de reuniões e cadeiras"
+            width="1024"
+            height="576"
             loading="lazy"
             class="aspect-[4/3] w-full object-cover"
           >
@@ -265,6 +271,8 @@ $paginaAtual = 'inicio';
           <img
             src="imagens/destaques3.webp"
             alt="Veículo de transporte de equipamento"
+            width="1200"
+            height="675"
             loading="lazy"
             class="aspect-[4/3] w-full object-cover"
           >
@@ -287,6 +295,8 @@ $paginaAtual = 'inicio';
           <img
             src="imagens/destaques1.jpeg"
             alt="Caixas para proteger os bens durante a mudança"
+            width="1024"
+            height="576"
             loading="lazy"
             class="aspect-[4/3] w-full object-cover"
           >
@@ -598,6 +608,8 @@ $paginaAtual = 'inicio';
         <img
           src="imagens/destaques1.jpeg"
           alt="Caixas preparadas para uma mudança"
+          width="1024"
+          height="576"
           loading="lazy"
           class="absolute inset-0 h-full w-full object-cover"
         >

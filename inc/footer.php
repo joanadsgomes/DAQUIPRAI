@@ -8,6 +8,9 @@
       <img
         src="imagens/logo_branco1.png"
         alt="DAQUI PRAÍ Mudanças, página inicial"
+        width="552"
+        height="206"
+        loading="lazy"
         class="h-14 w-auto"
       />
     </a>

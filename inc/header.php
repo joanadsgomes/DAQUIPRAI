@@ -24,6 +24,8 @@ $classeLinha  = 'border-t border-sky-800 md:border-t-0'; // linha entre itens no
       <img
         src="imagens/logosemfundo1.png"
         alt="DAQUI PRAÍ Mudanças, página inicial"
+        width="527"
+        height="213"
         class="h-14 sm:h-16 md:h-20 w-auto"
       />
     </a>

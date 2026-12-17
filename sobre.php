@@ -38,6 +38,9 @@ $paginaAtual = 'sobre';
   <img
     src="imagens/coimbra_topo.webp"
     alt=""
+    width="1650"
+    height="620"
+    fetchpriority="high"
     class="absolute inset-0 h-full w-full object-cover object-center"
   >
 
@@ -100,8 +103,8 @@ $paginaAtual = 'sobre';
         <img
           src="imagens/equipa.webp"
           alt="Equipa da DAQUI PRAÍ a preparar uma mudança"
-          width="800"
-          height="600"
+          width="1200"
+          height="960"
           loading="lazy"
           class="w-full aspect-[4/3] rounded-lg object-cover bg-slate-100"
         >
@@ -246,6 +249,9 @@ $paginaAtual = 'sobre';
   <img
     src="imagens/coimbra_rodape.webp"
     alt=""
+    width="1650"
+    height="620"
+    loading="lazy"
     class="absolute inset-0 h-full w-full object-cover object-center"
   >
 

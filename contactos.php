@@ -130,6 +130,9 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
         <img
           src="imagens/coimbra_topo.webp"
           alt=""
+          width="1650"
+          height="620"
+          fetchpriority="high"
           class="absolute inset-0 h-full w-full object-cover object-center"
         />
 

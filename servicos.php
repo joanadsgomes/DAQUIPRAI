@@ -43,6 +43,9 @@ $paginaAtual = 'servicos';
         <img
           src="imagens/coimbra_topo.webp"
           alt=""
+          width="1650"
+          height="620"
+          fetchpriority="high"
           class="absolute inset-0 h-full w-full object-cover object-center"
         />
 
@@ -78,6 +81,9 @@ $paginaAtual = 'servicos';
             <img
               src="imagens/02_mudancas_residenciais.jpg"
               alt="Sala com sofá e caixas de mudança"
+              width="549"
+              height="243"
+              loading="lazy"
               class="h-48 w-full object-cover sm:h-auto sm:min-h-[14rem] sm:w-2/5"
             />
             <div class="flex flex-1 flex-col items-start gap-3 p-6">
@@ -104,6 +110,9 @@ $paginaAtual = 'servicos';
             <img
               src="imagens/03_mudancas_escritorio.jpg"
               alt="Escritório com secretárias, cadeiras e caixas"
+              width="569"
+              height="243"
+              loading="lazy"
               class="h-48 w-full object-cover sm:h-auto sm:min-h-[14rem] sm:w-2/5"
             />
             <div class="flex flex-1 flex-col items-start gap-3 p-6">
@@ -129,6 +138,9 @@ $paginaAtual = 'servicos';
             <img
               src="imagens/quarto.webp"
               alt="Quarto de estudante com secretária e caixas"
+              width="388"
+              height="242"
+              loading="lazy"
               class="h-48 w-full object-cover sm:h-auto sm:min-h-[14rem] sm:w-2/5"
             />
             <div class="flex flex-1 flex-col items-start gap-3 p-6">
@@ -154,6 +166,9 @@ $paginaAtual = 'servicos';
             <img
               src="imagens/pacotes.webp"
               alt="Caixas de cartão empilhadas junto a uma planta"
+              width="380"
+              height="255"
+              loading="lazy"
               class="h-48 w-full object-cover sm:h-auto sm:min-h-[14rem] sm:w-2/5"
             />
             <div class="flex flex-1 flex-col items-start gap-3 p-6">
@@ -235,6 +250,9 @@ $paginaAtual = 'servicos';
           <img
             src="imagens/coimbra.webp"
             alt=""
+            width="1920"
+            height="720"
+            loading="lazy"
             class="absolute inset-0 h-full w-full object-cover"
           />
           
@@ -369,6 +387,9 @@ $paginaAtual = 'servicos';
             <img
               src="imagens/02_mudancas_residenciais.jpg"
               alt=""
+              width="549"
+              height="243"
+              loading="lazy"
               class="absolute inset-0 h-full w-full object-cover"
             />
             

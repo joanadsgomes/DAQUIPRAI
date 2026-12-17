@@ -197,6 +197,9 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
         <img
           src="imagens/coimbra_topo.webp"
           alt=""
+          width="1650"
+          height="620"
+          fetchpriority="high"
           class="absolute inset-0 h-full w-full object-cover object-center"
         />
 
@@ -251,10 +254,6 @@ unset($_SESSION['pedido_enviado'], $_SESSION['pedido_erros']);
           </li>
         </ol>
       
-              
-      <section aria-labelledby="t-separadores" class="px-4 pb-12 sm:px-8 lg:px-16">
-        
-        <h2 id="t-separadores" class="sr-only">Orçamento e recomendação</h2>
 
         <!-- Mensagem depois de enviar o pedido -->
         <?php if ($pedidoEnviado !== null): ?>
