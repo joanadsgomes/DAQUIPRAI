@@ -72,11 +72,22 @@ $classeLinha  = 'border-t border-sky-800 md:border-t-0'; // linha entre itens no
     </nav>
 
     
+    
+    <?php if ($paginaAtual !== 'orcamento'): ?>
     <a
       href="orcamento.php"
       class="hidden lg:inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
     >
-      Pedir orçamento <span aria-hidden="true">→</span>
+      Pedir orçamento <span aria-hidden="true"></span>
     </a>
+    <?php else: ?>
+    <!-- Espaço invisível do mesmo tamanho do botão, para o menu ficar no mesmo sítio que nas outras páginas -->
+    <span
+      aria-hidden="true"
+      class="invisible hidden lg:inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+    >
+      Pedir orçamento <span></span>
+    </span>
+    <?php endif; ?>
   </div>
 </header>

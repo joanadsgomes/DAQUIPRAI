@@ -125,7 +125,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
     <main id="conteudo">
 
    
-      <section aria-labelledby="t-contactos" class="relative overflow-hidden bg-sky-950">
+      <section aria-labelledby="t-contactos" class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-sky-950 md:min-h-[19rem]">
 
         <img
           src="imagens/coimbra_topo.webp"
@@ -143,7 +143,7 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
         ></div>
 
 
-        <div class="relative px-4 sm:px-8 lg:px-16 py-14 md:py-20 text-white">
+        <div class="relative w-full px-4 sm:px-8 lg:px-16 py-14 md:py-20 text-white">
           <h1 id="t-contactos" class="mb-3 text-4xl md:text-5xl font-bold">
             Contacte-nos
           </h1>
@@ -342,9 +342,10 @@ $classeCampo = 'rounded-lg border border-slate-300 bg-white p-3 text-slate-800 f
           <!-- mapa -->
           <div class="min-h-80 overflow-hidden rounded-lg border border-slate-100 shadow-md md:col-span-2 lg:col-span-1">
             <iframe
-              src="https://www.openstreetmap.org/export/embed.html?bbox=-8.4400%2C40.1950%2C-8.3990%2C40.2160&amp;layer=mapnik&amp;marker=40.2056%2C-8.4195"
+              src="https://www.google.com/maps?q=40.2056,-8.4195&amp;z=15&amp;output=embed"
               title="Mapa com a localização da DAQUI PRAÍ em Coimbra"
               loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
               class="h-full min-h-80 w-full border-0"
             ></iframe>
           </div>

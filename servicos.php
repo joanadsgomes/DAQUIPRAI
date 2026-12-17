@@ -38,7 +38,7 @@ $paginaAtual = 'servicos';
 
     <main id="conteudo">
       <!-- Imagem de abertura (igual à das páginas Sobre nós, Orçamento e Contactos) -->
-      <section aria-labelledby="t-hero" class="relative overflow-hidden bg-sky-950">
+      <section aria-labelledby="t-hero" class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-sky-950 md:min-h-[19rem]">
 
         <img
           src="imagens/coimbra_topo.webp"
@@ -56,7 +56,7 @@ $paginaAtual = 'servicos';
         ></div>
 
 
-        <div class="relative px-4 sm:px-8 lg:px-16 py-14 md:py-20 text-white">
+        <div class="relative w-full px-4 sm:px-8 lg:px-16 py-14 md:py-20 text-white">
           <h1 id="t-hero" class="mb-3 text-4xl md:text-5xl font-bold">
             Os nossos serviços
           </h1>

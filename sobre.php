@@ -32,7 +32,7 @@ $paginaAtual = 'sobre';
     <main id="conteudo">
 
   
-<section class="relative overflow-hidden bg-sky-950">
+<section class="relative flex min-h-[14.75rem] items-center overflow-hidden bg-sky-950 md:min-h-[19rem]">
 
 
   <img
@@ -51,7 +51,7 @@ $paginaAtual = 'sobre';
   ></div>
 
   
-  <div class="relative px-4 sm:px-8 lg:px-16 py-14 md:py-20 text-white">
+  <div class="relative w-full px-4 sm:px-8 lg:px-16 py-14 md:py-20 text-white">
 
     <h1 class="mb-3 text-4xl md:text-5xl font-bold">
       Sobre nós
